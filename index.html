@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2305060f'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%2366f5d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE friendly, quietly cosmic: a private message beamed to one person
    IDEA an incoming transmission on a deep-space console, decoded for Tim
@@ -480,6 +480,319 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
 .vcc{flex:none;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(200,180,255,.35);background:transparent;color:#9d94c6;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;cursor:pointer}
 .vcc.on{background:rgba(125,255,224,.14);border-color:rgba(125,255,224,.6);color:#7dffe0}
 .vbar{padding-left:10px}
+.vn .vcard{background:linear-gradient(180deg,#120c30 0%,#0c0822 55%,#080616 100%)}
+#now{visibility:hidden}
+/* ---- "Open when you need a laugh" archive (scrapbook) ---- */
+.lg{position:fixed;inset:0;z-index:56;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#07060f;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.lg.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.lg-book{position:relative;max-width:470px;margin:0 auto;padding:12px 16px 60px;transform:translateY(18px);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.lg.on .lg-book{transform:none}
+.lg-top{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:10px 0 12px;margin:0 -16px;background:linear-gradient(#07060f 55%,rgba(7,6,15,0))}
+.lg-top .vclose{background:#2a2140!important;border-color:rgba(255,236,170,.35)!important;color:#fff4d6}
+.lg-head{position:relative;text-align:center;padding:26px 22px 24px;margin:10px 0 22px;border-radius:6px;background:#fbf6e8;color:#3b3226;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-.6deg)}
+.lg-head::before,.lg-sheet::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(255,229,138,.78);transform:rotate(var(--tape,-3deg));box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.lg-head h2{margin:4px 0 8px;font:700 clamp(30px,8.6vw,40px)/1 Caveat,cursive;color:#3b3226;text-transform:uppercase;letter-spacing:.01em}
+.lg-head h2 span{background:linear-gradient(transparent 62%,#ffe58a 62%,#ffe58a 92%,transparent 92%);padding:0 4px}
+.lg-sub{margin:0 0 14px;font:italic 500 17px/1.35 "Cormorant Garamond",Georgia,serif;color:#6b5a43}
+.lg-head p.lg-p{margin:0 0 10px;font:400 14px/1.65 Sora,sans-serif;color:#4a3f31;text-align:left}
+.lg-kick{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#efe4cc;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#7a6548}
+.lg-sheet{position:relative;margin:0 0 30px;padding:26px 20px 22px;border-radius:6px;background:#fbf6e8 radial-gradient(rgba(120,95,60,.05) 1px,transparent 1.2px) 0 0/14px 14px;color:#3b3226;box-shadow:0 16px 36px rgba(0,0,0,.42);transform:rotate(var(--tilt,0deg))}
+.lg-sheet:nth-of-type(odd){--tilt:.5deg;--tape:4deg}
+.lg-sheet:nth-of-type(even){--tilt:-.6deg;--tape:-4deg}
+.lg-num{position:absolute;top:14px;right:16px;font:700 30px/1 Caveat,cursive;color:#d9c9a6}
+.lg-sheet h3{margin:4px 0 12px;font:700 26px/1.1 Caveat,cursive;color:#2f271d}
+.lg-sheet p{margin:0 0 10px;font:400 14px/1.65 Sora,sans-serif;color:#4a3f31}
+.lg-doodle{position:absolute;pointer-events:none;opacity:.75}
+/* report */
+.lg-report{background:#fffdf6;border:1px solid #e6dcc4;padding:16px 14px 14px;border-radius:4px;font-family:"IBM Plex Mono",monospace}
+.lg-rep-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid #3b3226;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#6b5a43}
+.lg-report h4{margin:0 0 10px;font:600 15px/1.35 "IBM Plex Mono",monospace;color:#2f271d}
+.lg-field{display:grid;grid-template-columns:7.6em 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed #e0d4b8;font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:#3b3226}
+.lg-field b{font-weight:500;color:#8a7452;text-transform:uppercase;font-size:10.5px;letter-spacing:.04em;padding-top:2px}
+.lg-report ul{margin:6px 0 10px;padding-left:18px;font:400 12.5px/1.55 "IBM Plex Mono",monospace;color:#3b3226}
+.lg-report li{margin:3px 0}
+.lg-h5{margin:12px 0 4px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a7452}
+.lg-quote{margin:6px 0 0;padding:10px 12px;border-left:3px solid #ffd36b;background:#fff6d8;font:italic 500 15.5px/1.45 "Cormorant Garamond",Georgia,serif;color:#3b3226}
+.lg-stamp{display:inline-block;margin:16px 0 4px;padding:7px 12px;border:3px double #c4473a;border-radius:6px;color:#c4473a;font:700 13px/1.25 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);opacity:.88;mix-blend-mode:multiply}
+.lg-stamps{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.lg-stamps span{padding:3px 8px;border:2px solid #5b7fbf;border-radius:4px;color:#5b7fbf;font:700 10px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(3deg);opacity:.8}
+.lg-stamps span:nth-child(2){border-color:#3f9a76;color:#3f9a76;transform:rotate(-4deg)}
+.lg-foot{margin-top:12px;padding-top:8px;border-top:1px solid #e6dcc4}
+.lg-foot p{margin:0 0 4px;font:400 10.5px/1.5 "IBM Plex Mono",monospace;color:#8a7a62}
+/* questions */
+.lg-qs{list-style:none;margin:0 0 12px;padding:0}
+.lg-qs li{position:relative;padding:9px 0 9px 34px;border-bottom:1px solid #eadfc6;font:400 14px/1.5 Sora,sans-serif;color:#3b3226}
+.lg-qs li::before{content:"?";position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;background:#f7c6d9;display:grid;place-items:center;font:700 17px/24px Caveat,cursive;text-align:center;color:#3b3226}
+.lg-qs li:nth-child(3n+2)::before{background:#bfe8dc}.lg-qs li:nth-child(3n)::before{background:#ffe58a}
+.lg-note{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#efe4cc;font:500 12px/1.5 "IBM Plex Mono",monospace;color:#6b5a43}
+/* review */
+.lg-meta{display:grid;gap:4px;margin:0 0 12px}
+.lg-meta div{display:flex;gap:8px;font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:#3b3226}
+.lg-meta b{min-width:7.5em;font-weight:500;color:#8a7452;text-transform:uppercase;font-size:10.5px;letter-spacing:.04em;padding-top:2px}
+.lg-table{width:100%;border-collapse:collapse;margin:0 0 14px;font:400 13px/1.4 Sora,sans-serif}
+.lg-table th{text-align:left;padding:7px 6px;border-bottom:2px solid #3b3226;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#6b5a43}
+.lg-table td{padding:9px 6px;border-bottom:1px dashed #e0d4b8;vertical-align:top;color:#3b3226}
+.lg-table td:last-child{text-align:right}
+.lg-pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#bfe8dc;font:500 12px/1.3 Sora,sans-serif;color:#244c40}
+.lg-table tr:nth-child(3n+2) .lg-pill{background:#ffe58a;color:#5a4610}
+.lg-table tr:nth-child(3n) .lg-pill{background:#f7c6d9;color:#6b2343}
+.lg-rating{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:#3b3226;color:#fff4d6}
+.lg-rating span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.lg-rating b{font:700 24px/1.1 Caveat,cursive;color:#ffe58a;text-align:right}
+.lg-sign{margin:10px 0 0;text-align:right;font:700 22px/1 Caveat,cursive;color:#5b4a35}
+/* story */
+.lg-story p:nth-child(2){font:700 22px/1.25 Caveat,cursive;color:#2f271d}
+.lg-box{margin-top:12px;padding:12px 14px;border-radius:8px;border:1.5px dashed #c9b893;background:#fffdf6}
+.lg-box p{margin:0 0 6px;font:400 12.5px/1.55 "IBM Plex Mono",monospace;color:#3b3226}
+.lg-box b{color:#c4473a;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+/* paper */
+.lg-paper{padding:16px 14px;border:1px solid #e6dcc4;background:#fffdf6;border-radius:4px}
+.lg-journal{margin:0 0 8px;text-align:center;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a7a62}
+.lg-paper h4{margin:0 0 12px;text-align:center;font:600 19px/1.25 "Cormorant Garamond",Georgia,serif;color:#2f271d}
+.lg-abs{margin:0 0 12px;padding:10px 12px;background:#f5eedb;border-radius:4px}
+.lg-abs b{display:block;margin-bottom:4px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b5a43}
+.lg-abs span{font:italic 500 15px/1.45 "Cormorant Garamond",Georgia,serif;color:#3b3226}
+.lg-find{margin:0 0 10px}
+.lg-find b{display:block;font:600 14px/1.3 Sora,sans-serif;color:#2f271d}
+.lg-find b i{font-style:normal;color:#c4a24a;margin-right:6px}
+.lg-find span{display:block;font:400 13.5px/1.55 Sora,sans-serif;color:#4a3f31}
+/* laugh button */
+.lg-laugh{text-align:center}
+.lg-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:#ffd84d;color:#3b3226;font:700 16px Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 0 #c9a22a,0 12px 24px rgba(201,162,42,.35);transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.lg-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a22a,0 4px 10px rgba(201,162,42,.3)}
+.lg-btn.wob{animation:lgwob .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lgwob{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-4deg)}60%{transform:scale(.97) rotate(3deg)}100%{transform:none}}
+.lg-btn.alt{background:#d9ccff;box-shadow:0 5px 0 #9b87d9,0 12px 24px rgba(120,90,220,.3);font-size:13.5px;min-height:46px}
+.lg-btn.alt:active{box-shadow:0 1px 0 #9b87d9}
+.lg-bubble{position:relative;margin:20px auto 4px;max-width:340px;min-height:84px;padding:16px 18px;border-radius:18px;background:#fff;border:2px solid #3b3226;box-shadow:4px 4px 0 #3b3226;font:500 15px/1.5 Sora,sans-serif;color:#2f271d;text-align:left;display:none}
+.lg-bubble.on{display:block;animation:lgpop .45s cubic-bezier(.3,1.5,.5,1)}
+.lg-bubble::after{content:"";position:absolute;top:-11px;left:50%;width:18px;height:18px;margin-left:-9px;background:#fff;border-left:2px solid #3b3226;border-top:2px solid #3b3226;transform:rotate(45deg)}
+@keyframes lgpop{from{opacity:0;transform:scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
+.lg-count{margin:8px 0 0;font:500 11px "IBM Plex Mono",monospace;color:#8a7a62}
+/* incidents */
+.lg-inc{margin:14px 0 4px;padding:14px 14px 12px;border-radius:8px;background:#3b3226;color:#fff4d6;min-height:92px;text-align:left}
+.lg-inc b{display:block;margin-bottom:6px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffe58a}
+.lg-inc span{font:400 14px/1.55 Sora,sans-serif}
+.lg-inc.flip{animation:lgflip .4s ease}
+@keyframes lgflip{0%{opacity:.2;transform:translateY(6px)}100%{opacity:1;transform:none}}
+/* stats */
+.lg-stat{margin:0 0 12px}
+.lg-stat div{display:flex;justify-content:space-between;gap:10px;font:400 13px/1.4 Sora,sans-serif;color:#3b3226}
+.lg-stat div b{font:700 18px/1.1 Caveat,cursive;color:#c4473a;text-align:right}
+.lg-bar{height:9px;margin-top:5px;border-radius:999px;background:#efe4cc;overflow:hidden}
+.lg-bar i{display:block;height:100%;width:0;border-radius:inherit;background:repeating-linear-gradient(-45deg,#ffd84d 0 6px,#ffe58a 6px 12px);transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+.lg-stat:nth-child(3n+2) .lg-bar i{background:repeating-linear-gradient(-45deg,#f7a8c8 0 6px,#f7c6d9 6px 12px)}
+.lg-stat:nth-child(3n) .lg-bar i{background:repeating-linear-gradient(-45deg,#8fd6c2 0 6px,#bfe8dc 6px 12px)}
+/* disclaimer */
+.lg-disc{margin:8px 6px 0;text-align:center}
+.lg-disc p{margin:0 0 8px;font:400 11.5px/1.6 "IBM Plex Mono",monospace;color:#bdb0d6}
+.lg-disc p:last-child{font:700 20px/1.2 Caveat,cursive;color:#ffe58a}
+@media (prefers-reduced-motion:reduce){.lg-btn.wob,.lg-bubble.on,.lg-inc.flip{animation:none}.lg-bar i{transition:none}}
+.ow details.lgo summary::after{transform:rotate(-45deg)}
+/* ---- laugh archive: cosmic theme (same look as the rest of the site) ---- */
+.lg{background:#05060f}
+.lg::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(55% 35% at 85% 8%,rgba(255,79,216,.22),transparent 70%),radial-gradient(45% 35% at 8% 52%,rgba(59,224,200,.15),transparent 70%),radial-gradient(60% 45% at 75% 92%,rgba(110,70,240,.28),transparent 70%)}
+.lg-top{background:linear-gradient(#05060f 55%,rgba(5,6,15,0))}
+.lg-top .vclose{background:rgba(40,30,72,.95)!important;border-color:rgba(255,255,255,.2)!important;color:#ece6ff}
+.lg-head,.lg-sheet{background:linear-gradient(160deg,rgba(40,27,82,.94),rgba(18,12,40,.96));border:1px solid rgba(200,180,255,.2);color:#e9e4ff;box-shadow:0 0 0 1px rgba(255,79,216,.05),0 18px 40px rgba(0,0,0,.5),0 0 40px rgba(120,90,255,.18);border-radius:18px}
+.lg-sheet{background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px),linear-gradient(160deg,rgba(40,27,82,.94),rgba(18,12,40,.96));background-size:14px 14px,auto}
+.lg-head::before,.lg-sheet::before{background:linear-gradient(90deg,rgba(125,255,224,.35),rgba(125,255,224,.22));box-shadow:0 0 14px rgba(125,255,224,.3);border-radius:3px}
+.lg-sheet:nth-of-type(even)::before{background:linear-gradient(90deg,rgba(255,154,230,.35),rgba(255,154,230,.22));box-shadow:0 0 14px rgba(255,154,230,.3)}
+.lg-head h2{color:#fff;text-shadow:0 0 18px rgba(255,79,216,.45)}
+.lg-head h2 span{background:linear-gradient(transparent 64%,rgba(255,79,216,.45) 64%,rgba(143,107,255,.45) 92%,transparent 92%)}
+.lg-sub{color:#cfc6ef}
+.lg-head p.lg-p,.lg-sheet p{color:#d7d0f2}
+.lg-kick{background:rgba(125,255,224,.1);color:#7dffe0;border:1px solid rgba(125,255,224,.25)}
+.lg-num{color:rgba(255,255,255,.14)}
+.lg-sheet h3{color:#fff;text-shadow:0 0 14px rgba(190,140,255,.4)}
+.lg-report,.lg-paper{background:rgba(8,6,22,.55);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.lg-rep-top{border-bottom-color:rgba(255,255,255,.55);color:#9d94c6}
+.lg-report h4,.lg-field,.lg-report ul,.lg-meta div{color:#ece6ff}
+.lg-field{border-bottom-color:rgba(255,255,255,.1)}
+.lg-field b,.lg-meta b,.lg-h5{color:#b9a3ff}
+.lg-quote{border-left-color:#ffd36b;background:rgba(255,211,107,.08);color:#f3eeff}
+.lg-stamp{border-color:#ff6fae;color:#ff6fae;mix-blend-mode:normal;text-shadow:0 0 10px rgba(255,111,174,.5);box-shadow:0 0 14px rgba(255,111,174,.25)}
+.lg-stamps span{border-color:#7dffe0;color:#7dffe0}
+.lg-stamps span:nth-child(2){border-color:#b9a3ff;color:#b9a3ff}
+.lg-foot{border-top-color:rgba(255,255,255,.12)}
+.lg-foot p{color:#9d94c6}
+.lg-qs li{border-bottom-color:rgba(255,255,255,.1);color:#ece6ff}
+.lg-qs li::before{background:#ff9ae6;color:#1a1033;box-shadow:0 0 10px rgba(255,154,230,.45)}
+.lg-qs li:nth-child(3n+2)::before{background:#7dffe0;box-shadow:0 0 10px rgba(125,255,224,.45)}
+.lg-qs li:nth-child(3n)::before{background:#ffd36b;box-shadow:0 0 10px rgba(255,211,107,.45)}
+.lg-note{background:rgba(185,163,255,.1);border:1px solid rgba(185,163,255,.2);color:#cfc6ef}
+.lg-table th{border-bottom-color:rgba(255,255,255,.55);color:#b9a3ff}
+.lg-table td{border-bottom-color:rgba(255,255,255,.1);color:#ece6ff}
+.lg-pill{background:rgba(125,255,224,.14);color:#7dffe0;box-shadow:inset 0 0 0 1px rgba(125,255,224,.3)}
+.lg-table tr:nth-child(3n+2) .lg-pill{background:rgba(255,211,107,.14);color:#ffd36b;box-shadow:inset 0 0 0 1px rgba(255,211,107,.3)}
+.lg-table tr:nth-child(3n) .lg-pill{background:rgba(255,154,230,.14);color:#ff9ae6;box-shadow:inset 0 0 0 1px rgba(255,154,230,.3)}
+.lg-rating{background:rgba(125,255,224,.08);border:1px solid rgba(125,255,224,.3);color:#ece6ff}
+.lg-rating b{color:#ffd36b;text-shadow:0 0 12px rgba(255,211,107,.4)}
+.lg-sign{color:#d6c4ff}
+.lg-story p:nth-child(2){color:#fff}
+.lg-box{border-color:rgba(255,211,107,.45);background:rgba(8,6,22,.45)}
+.lg-box p{color:#ece6ff}
+.lg-box b{color:#ff9ae6}
+.lg-journal{color:#9d94c6}
+.lg-paper h4{color:#fff}
+.lg-abs{background:rgba(255,255,255,.05)}
+.lg-abs b{color:#b9a3ff}
+.lg-abs span{color:#efe9ff}
+.lg-find b{color:#fff}
+.lg-find b i{color:#ffd36b}
+.lg-find span{color:#cfc8e8}
+.lg-btn{background:linear-gradient(90deg,#ff4fd8,#8f6bff);color:#fff;box-shadow:0 5px 0 #5b33c4,0 12px 30px rgba(255,79,216,.35)}
+.lg-btn:active{box-shadow:0 1px 0 #5b33c4,0 4px 12px rgba(255,79,216,.3)}
+.lg-btn.alt{background:linear-gradient(90deg,#3be0c8,#7dffe0);color:#0b1b24;box-shadow:0 5px 0 #1f8f7e,0 12px 26px rgba(59,224,200,.3)}
+.lg-btn.alt:active{box-shadow:0 1px 0 #1f8f7e}
+.lg-bubble{background:#1f1640;border-color:#7dffe0;box-shadow:4px 4px 0 rgba(125,255,224,.55),0 0 24px rgba(125,255,224,.15);color:#fff}
+.lg-bubble::after{background:#1f1640;border-color:#7dffe0}
+.lg-count{color:#9d94c6}
+.lg-inc{background:rgba(8,6,22,.7);border:1px solid rgba(125,255,224,.3);color:#efe9ff}
+.lg-inc b{color:#7dffe0}
+.lg-stat div{color:#ece6ff}
+.lg-stat div b{color:#ff9ae6;text-shadow:0 0 10px rgba(255,154,230,.35)}
+.lg-bar{background:rgba(255,255,255,.08)}
+.lg-bar i{background:repeating-linear-gradient(-45deg,#ffd36b 0 6px,#ffe9a8 6px 12px);box-shadow:0 0 10px rgba(255,211,107,.4)}
+.lg-stat:nth-child(3n+2) .lg-bar i{background:repeating-linear-gradient(-45deg,#ff6fd0 0 6px,#ff9ae6 6px 12px);box-shadow:0 0 10px rgba(255,111,208,.4)}
+.lg-stat:nth-child(3n) .lg-bar i{background:repeating-linear-gradient(-45deg,#3be0c8 0 6px,#7dffe0 6px 12px);box-shadow:0 0 10px rgba(59,224,200,.4)}
+.lg-book{z-index:1}
+/* ---- "You're having a bad day" sanctuary (reuses the laugh archive look) ---- */
+.bd-cards{display:grid;gap:10px}
+.bd-card{border-radius:14px;background:rgba(8,6,22,.5);border:1px solid rgba(200,180,255,.18);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.bd-card[open]{border-color:rgba(125,255,224,.45);box-shadow:0 0 18px rgba(125,255,224,.15)}
+.bd-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;font:600 14.5px/1.35 Sora,sans-serif;color:#f1ecff}
+.bd-card summary::-webkit-details-marker{display:none}
+.bd-card summary small{flex:none;font:500 11px "IBM Plex Mono",monospace;color:#7dffe0}
+.bd-card summary::after{content:"+";margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font:400 18px/24px Sora,sans-serif;text-align:center;color:#ece6ff;transition:transform .3s}
+.bd-card[open] summary::after{transform:rotate(45deg)}
+.bd-card .bd-body{padding:0 14px 12px;animation:bdin .4s ease}
+.bd-card .bd-body p{margin:0 0 9px;font:400 14px/1.65 Sora,sans-serif;color:#dcd5f4}
+@keyframes bdin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bd-quote{display:flex;align-items:center;justify-content:center;min-height:110px;margin:6px 0 14px;padding:16px;border-radius:14px;background:rgba(255,211,107,.07);border:1px solid rgba(255,211,107,.3);text-align:center;font:700 25px/1.2 Caveat,cursive;color:#ffe9a8;text-shadow:0 0 14px rgba(255,211,107,.3)}
+.bd-quote.flip{animation:lgflip .45s ease}
+.bd-dots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.bd-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .3s,transform .3s}
+.bd-dots i.on{background:#ffd36b;transform:scale(1.3)}
+.bd-center{text-align:center}
+.bd-tag{display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:999px;background:rgba(255,154,230,.14);border:1px solid rgba(255,154,230,.35);font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#ff9ae6}
+.bd-checks{list-style:none;margin:0 0 12px;padding:0}
+.bd-checks li{border-bottom:1px solid rgba(255,255,255,.08)}
+.bd-checks label{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;font:400 14.5px/1.4 Sora,sans-serif;color:#ece6ff;-webkit-tap-highlight-color:transparent}
+.bd-checks input{position:absolute;opacity:0;pointer-events:none}
+.bd-box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid rgba(185,163,255,.6);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .25s}
+.bd-box svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.bd-checks input:checked+.bd-box{background:#7dffe0;border-color:#7dffe0;box-shadow:0 0 12px rgba(125,255,224,.5)}
+.bd-checks input:checked+.bd-box svg{opacity:1;transform:none}
+.bd-checks input:checked~span{color:#9d94c6;text-decoration:line-through;text-decoration-color:rgba(125,255,224,.6)}
+.bd-checks input:focus-visible+.bd-box{outline:2px dashed #7dffe0;outline-offset:3px}
+.bd-prog{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font:500 11px "IBM Plex Mono",monospace;color:#9d94c6}
+.bd-done{display:none;margin:12px 0 10px;padding:14px;border-radius:14px;background:linear-gradient(120deg,rgba(255,79,216,.18),rgba(143,107,255,.2));border:1px solid rgba(255,154,230,.45);font:600 14px/1.55 Sora,sans-serif;color:#fff;text-align:center}
+.bd-done.on{display:block;animation:lgpop .5s cubic-bezier(.3,1.5,.5,1)}
+.bd-reset{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(200,180,255,.3);background:rgba(14,10,34,.72);color:#ece6ff;font:500 13px Sora,sans-serif;cursor:pointer}
+.bd-note{position:relative;min-height:170px;margin:4px 6px 14px;padding:22px 20px 16px;border-radius:4px;background:#fdf6e3 repeating-linear-gradient(transparent 0 27px,rgba(120,140,200,.25) 27px 28px);background-position:0 14px;color:#2f271d;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+.bd-note::before{content:"";position:absolute;top:-10px;left:50%;width:80px;height:22px;margin-left:-40px;background:rgba(255,154,230,.55);transform:rotate(3deg)}
+.bd-note p{margin:0;font:600 23px/28px Caveat,cursive;color:#2f271d}
+.bd-note b{display:block;margin-top:10px;text-align:right;font:700 24px/1 Caveat,cursive;color:#7a5be6}
+.bd-note.flip{animation:bdnote .45s ease}
+@keyframes bdnote{from{opacity:0;transform:rotate(2deg) translateX(14px)}to{opacity:1;transform:rotate(-1.2deg)}}
+.bd-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bd-nav span{font:500 12px "IBM Plex Mono",monospace;color:#9d94c6}
+.bd-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(200,180,255,.3);background:rgba(14,10,34,.72);color:#fff;font:600 18px Sora,sans-serif;cursor:pointer}
+.bd-arrow:disabled{opacity:.3;cursor:default}
+.bd-emerg{width:100%;min-height:64px;border-radius:18px!important;background:linear-gradient(90deg,#ff4f6d,#ff4fd8)!important;box-shadow:0 5px 0 #a3264a,0 0 0 3px rgba(255,79,109,.18),0 12px 30px rgba(255,79,109,.4)!important;font-size:15px!important;line-height:1.25;padding:10px 18px!important;animation:bdpulse 2.4s ease-in-out infinite}
+.bd-emerg:active{box-shadow:0 1px 0 #a3264a!important}
+@keyframes bdpulse{50%{box-shadow:0 5px 0 #a3264a,0 0 0 9px rgba(255,79,109,0),0 12px 30px rgba(255,79,109,.55)}}
+.bd-secret{text-align:center}
+.bd-lock{display:grid;place-items:center;gap:10px;padding:8px 0 4px}
+.bd-lock svg{width:38px;height:38px;filter:drop-shadow(0 0 10px rgba(255,211,107,.45))}
+.bd-lock p{margin:0;font:400 13.5px/1.55 Sora,sans-serif;color:#cfc6ef}
+.bd-pips{display:flex;gap:6px;justify-content:center}
+.bd-pips i{width:22px;height:6px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bd-pips i.on{background:#ffd36b;box-shadow:0 0 8px rgba(255,211,107,.5)}
+.bd-reveal{display:none;text-align:left}
+.bd-secret.open .bd-lock{display:none}
+.bd-secret.open .bd-reveal{display:block}
+.bd-secret.open .bd-reveal p{animation:bdreveal 1.6s ease both}
+.bd-secret.open .bd-reveal p:nth-child(2){animation-delay:.9s}
+.bd-secret.open .bd-reveal b{animation:bdreveal 1.2s ease 1.8s both}
+.bd-reveal p{margin:0 0 12px;font:500 16px/1.65 "Cormorant Garamond",Georgia,serif;font-size:18px;color:#f3eeff}
+.bd-reveal b{display:block;text-align:right;font:400 34px/1 "Pinyon Script",cursive;color:#d6c4ff}
+@keyframes bdreveal{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.bd-secret.glow{animation:bdglow 2.2s ease}
+@keyframes bdglow{0%{box-shadow:0 0 0 rgba(255,211,107,0)}40%{box-shadow:0 0 60px rgba(255,211,107,.55)}100%{}}
+@media (prefers-reduced-motion:reduce){.bd-emerg{animation:none}.bd-secret.open .bd-reveal p,.bd-secret.open .bd-reveal b,.bd-note.flip,.bd-quote.flip{animation:none}}
+.bd-toast{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 8px);z-index:6;transform:translate(-50%,20px);padding:10px 16px;border-radius:999px;border:1px solid rgba(255,211,107,.55);background:#241a4d;color:#ffe9a8;font:600 13px Sora,sans-serif;white-space:nowrap;box-shadow:0 0 24px rgba(255,211,107,.3);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;cursor:pointer}
+/* ---- "If you feel lost" letter ---- */
+.fl-letter p{margin:0 0 14px;font:500 18px/1.6 "Cormorant Garamond",Georgia,serif;color:#f1ecff}
+.fl-letter p:first-child{font:400 34px/1.1 "Pinyon Script",cursive;color:#d6c4ff;margin-bottom:12px}
+.fl-close{margin:18px 0 4px;text-align:right;font:700 28px/1.2 Caveat,cursive;color:#ff9ae6;text-shadow:0 0 14px rgba(255,154,230,.45)}
+.fl-compass{display:block;margin:0 auto 6px;width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(125,255,224,.5));animation:flspin 14s ease-in-out infinite alternate}
+@keyframes flspin{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.fl-letter p{opacity:0;animation:bdreveal 1.1s ease both}
+.lg:not(.on) .fl-letter p{animation:none}
+/* ---- "You can't sleep?" night page ---- */
+.ns{background:#030617}
+.ns::before{background:radial-gradient(50% 30% at 80% 6%,rgba(255,225,150,.16),transparent 70%),radial-gradient(60% 45% at 15% 60%,rgba(70,90,220,.22),transparent 70%),radial-gradient(60% 40% at 80% 95%,rgba(120,80,240,.22),transparent 70%)}
+.ns .lg-top{background:linear-gradient(#030617 55%,rgba(3,6,23,0))}
+.ns .lg-head,.ns .lg-sheet{background:linear-gradient(165deg,rgba(22,28,72,.95),rgba(10,12,38,.97));border-color:rgba(170,190,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 40px rgba(90,110,255,.16)}
+.ns .lg-sheet{background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px),linear-gradient(165deg,rgba(22,28,72,.95),rgba(10,12,38,.97));background-size:16px 16px,auto}
+.ns .lg-head::before,.ns .lg-sheet::before{background:linear-gradient(90deg,rgba(255,225,150,.35),rgba(255,225,150,.2));box-shadow:0 0 14px rgba(255,225,150,.3)}
+.ns .lg-head h2 span{background:linear-gradient(transparent 64%,rgba(120,140,255,.45) 64%,rgba(255,225,150,.35) 92%,transparent 92%)}
+.ns .lg-kick{background:rgba(255,225,150,.1);border-color:rgba(255,225,150,.3);color:#ffe196}
+.ns-moon{position:relative;width:74px;height:74px;margin:0 auto 6px}
+.ns-moon .ns-cres{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 12px rgba(255,225,150,.6)) drop-shadow(0 0 30px rgba(255,225,150,.25));animation:nscg 5s ease-in-out infinite alternate}
+.ns-moon i{display:none;background:radial-gradient(circle at 35% 35%,#fff7d6,#ffe196 55%,#e8c26a);box-shadow:0 0 30px rgba(255,225,150,.55),0 0 80px rgba(255,225,150,.25);animation:nsglow 5s ease-in-out infinite alternate}
+.ns-moon i::after{content:"";position:absolute;top:-6px;left:22px;width:80px;height:80px;border-radius:50%;background:#18204f}
+.ns-moon b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:nstw 2.6s ease-in-out infinite}
+@keyframes nscg{to{filter:drop-shadow(0 0 16px rgba(255,225,150,.8)) drop-shadow(0 0 40px rgba(255,225,150,.35))}}
+@keyframes nsglow{to{box-shadow:0 0 40px rgba(255,225,150,.7),0 0 100px rgba(255,225,150,.3)}}
+@keyframes nstw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.ns-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.ns-sky b{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.3;animation:nstw 3.4s ease-in-out infinite}
+.ns-opts{display:grid;gap:8px}
+.ns-opt{width:100%;display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 14px;border-radius:14px;border:1px solid rgba(170,190,255,.22);background:rgba(4,6,24,.55);color:#eef0ff;font:600 14.5px/1.35 Sora,sans-serif;text-align:left;cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.ns-opt::before{content:"☾";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,225,150,.14);color:#ffe196;font-size:14px}
+.ns-opt[aria-expanded="true"]{border-color:rgba(255,225,150,.55);box-shadow:0 0 16px rgba(255,225,150,.15)}
+.ns-reply{display:none;margin:2px 4px 6px;padding:12px 14px;border-left:3px solid #ffe196;border-radius:0 12px 12px 0;background:rgba(255,225,150,.06);font:400 14px/1.65 Sora,sans-serif;color:#dde2ff}
+.ns-reply.on{display:block;animation:bdin .4s ease}
+.ns .lg-btn{background:linear-gradient(90deg,#6c7bff,#b49bff);box-shadow:0 5px 0 #3b44a8,0 12px 28px rgba(108,123,255,.35)}
+.ns .lg-btn:active{box-shadow:0 1px 0 #3b44a8}
+.ns .lg-btn.gold{background:linear-gradient(90deg,#ffd36b,#ffe9a8);color:#2a2140;box-shadow:0 5px 0 #b48a2c,0 12px 28px rgba(255,211,107,.35)}
+.ns .lg-btn.gold:active{box-shadow:0 1px 0 #b48a2c}
+.ns .lg-inc{border-color:rgba(170,190,255,.3)}
+.ns .bd-tag{background:rgba(120,140,255,.16);border-color:rgba(150,170,255,.4);color:#b8c4ff}
+.ns-adv{position:relative;min-height:118px;display:flex;align-items:center;justify-content:center;margin:4px 0 10px;padding:16px;border-radius:14px;background:rgba(4,6,24,.55);border:1px dashed rgba(255,225,150,.35);text-align:center;font:700 24px/1.25 Caveat,cursive;color:#fff1c9}
+.ns-adv span{transition:opacity .45s ease,filter .45s ease}
+.ns-adv.fade span{opacity:0;filter:blur(4px)}
+.ns-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.ns-row .bd-dots{margin:0}
+.ns .lg-bubble{background:#121741;border-color:#ffe196;box-shadow:4px 4px 0 rgba(255,225,150,.5),0 0 24px rgba(255,225,150,.15)}
+.ns .lg-bubble::after{background:#121741;border-color:#ffe196}
+.ns .lg-bubble.on{font:600 15.5px/1.55 Sora,sans-serif}
+.ns-zzz{display:inline-block;margin-left:6px;font:700 20px/1 Caveat,cursive;color:#b8c4ff;animation:nsz 2.4s ease-in-out infinite}
+@keyframes nsz{0%{opacity:0;transform:translate(0,4px)}50%{opacity:1}100%{opacity:0;transform:translate(8px,-10px)}}
+@media (prefers-reduced-motion:reduce){.ns-moon .ns-cres,.ns-moon i,.ns-moon b,.ns-sky b,.ns-zzz,.fl-compass{animation:none}.fl-letter p{opacity:1;animation:none}}
+
+.bd-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+
+/* ---- softer, easier-to-read fonts for the Open-when pages ---- */
+.lg-head h2{font:500 clamp(32px,9vw,40px)/1.08 "Cormorant Garamond",Georgia,serif!important;text-transform:none!important;letter-spacing:0!important;color:#fff;text-shadow:0 0 22px rgba(190,140,255,.35)}
+.lg-head h2 span{background:none!important;padding:0}
+.lg-sub{font:italic 500 17px/1.4 "Cormorant Garamond",Georgia,serif}
+.lg-sheet h3{font:italic 600 24px/1.2 "Cormorant Garamond",Georgia,serif!important;letter-spacing:0;text-shadow:none}
+.lg-num{font:600 26px/1 "Cormorant Garamond",Georgia,serif!important}
+.lg-rating b,.lg-stat div b{font:italic 600 18px/1.2 "Cormorant Garamond",Georgia,serif!important}
+.lg-rating b{font-size:22px!important}
+.lg-sign{font:italic 600 19px/1.2 "Cormorant Garamond",Georgia,serif!important}
+.lg-story p:nth-child(2){font:italic 600 21px/1.3 "Cormorant Garamond",Georgia,serif!important}
+.lg-disc p:last-child{font:italic 600 19px/1.3 "Cormorant Garamond",Georgia,serif!important}
+.bd-quote{font:italic 600 22px/1.35 "Cormorant Garamond",Georgia,serif!important}
+.ns-adv{font:italic 600 21px/1.35 "Cormorant Garamond",Georgia,serif!important}
+.fl-close{font:400 30px/1.2 "Pinyon Script",cursive!important}
+.lg-qs li::before{font:600 15px/24px Sora,sans-serif!important}
+.ns-zzz{font:italic 600 16px/1 "Cormorant Garamond",Georgia,serif!important}
+#wopen{display:none!important}
 </style>
 </head>
 <body>
@@ -647,11 +960,40 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
     <button class="degg" data-n="3" type="button" aria-label="A dino egg" style="right:30px;top:26px;width:26px;height:31px"><svg viewBox="0 0 30 36" aria-hidden="true"><g class="top"><path d="M15 2C8 2 3 12 3 19h24C27 12 22 2 15 2z" fill="#1d1450" stroke="#7dffe0" stroke-width="1.8"/><circle cx="11" cy="12" r="2.2" fill="#ff9ae6"/><circle cx="19" cy="8" r="1.6" fill="#ff9ae6"/></g><path d="M3 19c0 9 5 15 12 15s12-6 12-15l-4 3-4-3-4 3-4-3-4 3z" fill="#1d1450" stroke="#7dffe0" stroke-width="1.8"/><circle cx="20" cy="26" r="2.4" fill="#ff9ae6"/><path class="crack" d="M3 19l4 3 4-3 4 3 4-3 4 3 4-3" fill="none" stroke="#fff" stroke-width="1.4"/></svg></button>
     <div class="ow">
       <!-- ===== OPEN WHEN CARDS: edit the text here ===== -->
-      <details><summary><span>Open when</span> you feel lost</summary><p>Hey, Tim.</p><p>If you're reading this, maybe things feel a little confusing right now. Take a breath. You don't have to figure everything out today, okay?</p><p>I know this year has been a little all over the place, and maybe you're still trying to find your footing. But please don't be too hard on yourself.</p><p>I guess that's one thing about us, huh? We see a little of ourselves in each other, even if we're still different in our own ways. So maybe you'll understand when I say that sometimes, we really do need to stop thinking for a second and just let things be.</p><p>I genuinely hope life is kind to you. Now, unclench your jaw, drop your shoulders, and get some rest from thinking. The world can wait.</p><p>You're doing okay, Tim. Don't forget that &lt;3</p></details>
-      <details><summary><span>Open when</span> you need a laugh</summary><p>Hey, Tim.</p><p>Okay, emergency laugh incoming.</p><p>Picture a T-rex trying to put on lip balm with those tiny arms. It takes him twenty minutes. He misses his mouth twice. He refuses all help. He is extremely proud when he finally gets it.</p><p>That's it. That's the joke. Rate it out of ten in your head, and please be generous, it's my first stand-up set.</p><p>Also, you just spent a few seconds picturing a dinosaur doing self-care, so my work here is done.</p><p>Now go find something that makes you laugh for real. A dumb video, an old meme, whatever works. You deserve a good laugh today.</p></details>
-      <details><summary><span>Open when</span> you're having a bad day</summary><p>Hey, Tim.</p><p>So today wasn't a good one, huh? That's okay. Not every day has to be, and a bad day doesn't say anything about who you are.</p><p>You don't have to pretend you're fine, and you don't owe anyone an explanation for how you feel. Let it be a heavy day if it needs to be.</p><p>Be gentle with yourself tonight. Drink some water, eat something warm, put on your lip balm (yes, really), and do one small thing that feels nice. That's enough for today.</p><p>Whatever today took out of you, you'll get it back. Tomorrow's a fresh page.</p><p>You'll be okay, Tim. I'm rooting for you, quietly, from wherever I am.</p></details>
-      <details><summary><span>Open when</span> you can't sleep</summary><p>Hey, Tim.</p><p>Can't sleep, huh? That's okay. Some nights the mind just keeps the lights on a little longer.</p><p>Try this: put your phone face down after this, take three slow breaths, longer out than in, and let your shoulders sink into the bed.</p><p>If your thoughts keep running, let them run. You don't have to solve anything tonight. Nothing you're thinking about needs an answer before morning.</p><p>Put on something slow if it helps, and let it carry you a little.</p><p>Goodnight, Tim. Rest your mind. The world can wait until tomorrow.</p></details>
+      <details class="lgo"><summary id="flopen"><span>Open when</span> you feel lost</summary></details>
+      <details class="lgo"><summary id="lgopen"><span>Open when</span> you need a laugh</summary></details>
+      <details class="lgo"><summary id="bdopen"><span>Open when</span> you're having a bad day</summary></details>
+      <details class="lgo"><summary id="nsopen"><span>Open when</span> you can't sleep</summary></details>
     </div>
+  </div>
+</div>
+
+<div class="lg" id="lg" role="dialog" aria-modal="true" aria-labelledby="lgtitle">
+  <div class="lg-book">
+    <div class="lg-top"><button class="vclose" id="lgclose" type="button">Close &times;</button></div>
+    <div id="lgbook"><!-- built from LAUGH_CONTENT (see the content block near the end of this file) --></div>
+  </div>
+</div>
+
+<div class="lg" id="bd" role="dialog" aria-modal="true" aria-labelledby="bdtitle">
+  <div class="lg-book">
+    <div class="lg-top"><button class="vclose" id="bdclose" type="button">Close &times;</button></div>
+    <div id="bdbook"><!-- built from BADDAY_CONTENT (see the content block near the end of this file) --></div>
+  </div>
+  <button class="bd-toast" id="bdtoast" type="button">&#10022; A secret message just unlocked. Tap to see it</button>
+</div>
+
+<div class="lg" id="fl" role="dialog" aria-modal="true" aria-labelledby="fltitle">
+  <div class="lg-book">
+    <div class="lg-top"><button class="vclose" type="button">Close &times;</button></div>
+    <div id="flbook"><!-- built from LOST_CONTENT --></div>
+  </div>
+</div>
+
+<div class="lg ns" id="ns" role="dialog" aria-modal="true" aria-labelledby="nstitle">
+  <div class="lg-book">
+    <div class="lg-top"><button class="vclose" type="button">Close &times;</button></div>
+    <div id="nsbook"><!-- built from SLEEP_CONTENT --></div>
   </div>
 </div>
 
@@ -816,7 +1158,7 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
   const markTab = () => { const i = Math.round(slides.scrollLeft / Math.max(1, slides.clientWidth)); tabs.forEach((b, j) => b.setAttribute('aria-selected', i === j ? 'true' : 'false')); };
   slides.addEventListener('scroll', () => requestAnimationFrame(markTab), {passive: true});
   document.addEventListener('keydown', e => {
-    if (!read.classList.contains('on') || ['vn', 'cp', 'wish', 'sp'].some(id => document.getElementById(id).classList.contains('on'))) return;
+    if (!read.classList.contains('on') || ['vn', 'cp', 'wish', 'sp', 'lg', 'bd', 'fl', 'ns'].some(id => document.getElementById(id).classList.contains('on'))) return;
     const i = Math.round(slides.scrollLeft / Math.max(1, slides.clientWidth));
     if (e.key === 'ArrowRight') goTo(Math.min(2, i + 1));
     if (e.key === 'ArrowLeft') goTo(Math.max(0, i - 1));
@@ -1021,7 +1363,7 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
     if (!on && ducked) { if (ducked === 'sp') { try { sp.resume(); } catch (e) {} } if (ducked === 'jazz' && ctx && !muted) { ctx.resume(); band.resync(ctx.currentTime + .1); } ducked = false; }
   };
   // captions: [start time in seconds, line]
-  const CAPS = [[0.54, "Okay, so..."], [3.55, "I actually had to think about what I wanted to say kasi ang dami rin palang nangyari."], [8.98, "I didn't think I'd ever be recording something like this, pero here we are."], [14.83, "I think the funniest part is that we really went into this thinking we'd be friends."], [22.24, "HAHAHA."], [22.64, "Like, that was the plan."], [24.0, "Very simple, very straightforward."], [26.68, "Except somewhere along the way, we both realized that maybe we weren't exactly approaching this with strictly friendly intentions."], [33.78, "You even told me you never saw me as just a friend, and well, I can't exactly say I did either."], [41.52, "So I guess our friendship plan was already doomed from the beginning."], [44.75, "We just took our time finding that out."], [47.68, "And somehow, even when we tried to end things, we couldn't even do that properly."], [54.04, "Remember our calls?"], [55.84, "We'd say goodbye, then suddenly one of us would bring up something else."], [59.33, "Then we'd try again, only to find another reason to keep talking."], [64.04, "It got to the point where we'd just let the call end on its own."], [68.8, "HAHAHA."], [69.2, "Honestly, even our goodbyes needed several attempts."], [71.27, "We really made a simple phone call into an extended engagement."], [72.63, "And I don't think either of us expected things to turn out the way they did."], [76.69, "I mean, I was still calling you my younger brother just because I'm a month older."], [83.54, "You know, one thing I genuinely enjoyed about our conversations was listening to you talk."], [89.64, "And I know I've told you this before, but I really do like your voice."], [95.21, "Probably more than anyone else's, actually."], [98.08, "There's just something about it that makes me want to keep listening,"], [102.76, "even when I barely understand half of what you're explaining."], [107.03, "I could listen to you talk about the most random things and still find myself enjoying it."], [113.08, "And it's funny because, considering how much I struggle with sleeping,"], [118.3, "hearing you talk somehow makes me feel calm enough to drift off."], [128.86, "I didn't even need my quetiapine because of you."], [133.11, "I wasn't entirely kidding about how sleepy you made me."], [138.53, "And it's not just when you're talking, either."], [142.57, "I really liked it whenever you'd send me songs or sing them for me."], [147.08, "I enjoyed listening to you, whether you were singing, explaining something,"], [152.97, "or just casually talking about your day."], [156.1, "I don't think you realize how much I appreciated those little moments."], [160.54, "So yes, if you ever needed an audience, just know that I was always very happy to be one."], [169.25, "Although I must say, being your unofficial audience and sleeping aid was quite an unexpected combination of responsibilities."], [173.76, "And I also remember that one time we actually got to see each other."], [177.0, "I liked the way you hugged me, especially when we took that short nap."], [181.51, "I liked the way you touched me, too."], [187.61, "And, of course, the kissing."], [189.62, "HAHAHAHA."], [190.02, "Although, I have to say, you were a little lost there at first."], [194.06, "I don't think you knew what you were doing, and honestly,"], [196.26, "that made the whole thing even funnier."], [198.84, "But it's okay, I wasn't exactly filing a complaint."], [203.25, "Imagine, one meeting lang and I already have all these little details to remember."], [211.41, "And speaking of things I never thought I'd do, remember the website?"], [219.47, "HAHAHAHAHA."], [219.87, "I MADE YOU A WEBSITE."], [220.27, "Some people send a message, some people give a gift, and apparently my brain decided,"], [224.73, "\"You know what this situation needs?"], [228.64, "A WEBSITE.\" I really went from having random memory with you to creating an entire website."], [241.24, "The developer in me, the artist in me was clearly having a moment."], [247.34, "But seriously, I had fun making it, and I'm glad I got to."], [254.63, "I also remember the recommendations, the gifts,"], [259.1, "and even yung mga away natin na parang ang bigat-bigat at the time, pero looking back,"], [261.8, "parang kailangan lang pala natin matulog."], [262.2, "Ang dami nating energy for things that probably didn't deserve that much energy."], [270.93, "And about what happened between us..."], [276.66, "I know we both said at some point na we regretted it."], [282.97, "But honestly, I think I take that back."], [286.09, "Maybe I regretted how complicated things became after, or how things eventually turned out,"], [290.65, "but I don't think I regret the experience itself."], [296.38, "I liked those moments."], [298.59, "The kisses, the closeness, all of it."], [301.78, "And I don't really see the point in pretending I didn't just because things didn't work out the way we expected."], [311.1, "I guess we eventually realized na going back to being friends wasn't as easy as we initially thought."], [316.2, "And that's okay."], [316.6, "We don't have to force it just because that's how we originally planned things."], [321.85, "At least we can say we tried."], [326.6, "Anyway, I genuinely wish you well."], [330.57, "And I know this year hasn't exactly been the easiest for you."], [335.89, "I know there were times when you felt a little lost,"], [340.04, "unsure of what you were doing or where you were headed."], [343.55, "But I hope you don't mistake being lost for being behind."], [346.49, "And please, don't be too hard on yourself."], [353.48, "Though, you're allowed to have days when you don't know what you're doing."], [358.55, "You're allowed to take a break."], [360.71, "The world isn't going to end just because you haven't figured out your next move."], [365.3, "Although, knowing you, you'll probably still overthink it."], [372.07, "I hope next year is kinder to you."], [379.97, "You, being kind to yourself."], [384.13, "I hope you find a little more direction, a little more peace,"], [390.46, "and a lot more reasons to be happy."], [393.29, "And even if things don't go exactly as planned, I hope you learn to trust yourself,"], [402.24, "enough to keep going."], [404.94, "I think that's everything."], [406.95, "I just wanted to say these things while I still remember them."], [413.58, "Take care of yourself, okay?"], [417.1, "And for what it's worth, I really do hope life surprises you in the nicest ways."]];
+  const CAPS = [[0.52, "Okay..."], [2.01, "Hi, Tim!"], [4.25, "I actually had to think about what I wanted to say kasi ang dami rin palang nangyari."], [8.96, "I didn't think I'd ever be recording something like this, pero here we are."], [16.19, "I think the funniest part is that we really went into this thinking we'd be friends."], [22.39, "Like, that was the plan."], [23.97, "Very simple, very straightforward."], [26.03, "Except somewhere along the way, we both realized that maybe we weren't exactly approaching this with strictly friendly intentions."], [34.29, "You even told me you never saw me as just a friend, and well, I can't exactly say I did either."], [41.52, "So I guess our friendship plan was already doomed from the beginning."], [44.76, "We just took our time finding that out."], [47.66, "And somehow, even when we tried to end things, we couldn't even do that properly."], [54.02, "Remember our calls?"], [55.8, "We'd say goodbye, then suddenly one of us would bring up something else."], [59.8, "Then we'd try again, only to find another reason to keep talking."], [64.4, "It got to the point where we'd just let the call end on its own."], [68.95, "Honestly, even our goodbyes needed several attempts. We really made a simple phone call into an extended engagement."], [72.36, "And I don't think either of us expected things to turn out the way they did."], [76.72, "I mean, I was still calling you my younger brother just because I'm a month older."], [83.54, "You know, one thing I genuinely enjoyed about our conversations was listening to you talk."], [89.6, "And I know I've told you this before, but I really do like your voice."], [95.27, "Probably more than anyone else's, actually."], [98.69, "There's just something about it that makes me want to keep listening,"], [102.74, "even when I barely understand half of what you're explaining."], [107.6, "I could listen to you talk about the most random things and still find myself enjoying it."], [113.04, "And it's funny because, considering how much I struggle with sleeping,"], [118.07, "hearing you talk somehow makes me feel calm enough to drift off."], [128.8, "I didn't even need my quetiapine because of you."], [133.11, "I wasn't entirely kidding about how sleepy you made me."], [138.51, "And it's not just when you're talking, either."], [142.95, "I really liked it whenever you'd send me songs or sing them for me."], [147.3, "I enjoyed listening to you, whether you were singing, explaining something,"], [152.9, "or just casually talking about your day."], [156.3, "I don't think you realize how much I appreciated those little moments."], [160.49, "So yes, if you ever needed an audience, just know that I was always very happy to be one."], [172.05, "I will always remember that one time we actually got to see each other."], [178.6, "I liked the way you hugged me, especially when we took that short nap."], [184.5, "I liked the way you touched me, too."], [187.6, "And, of course, the kissing."], [190.8, "Although, I have to say, you were a little lost there at first."], [193.95, "I don't think you knew what you were doing, and honestly,"], [196.6, "that made the whole thing even funnier."], [198.9, "But it's okay, I wasn't exactly filing a complaint."], [204.0, "Imagine, one meeting lang and I already have all these little details to remember."], [210.73, "And speaking of things I never thought I'd do, this website..."], [217.6, "I MADE YOU A WEBSITE."], [219.2, "Some people send a message, some people give a gift, and apparently my brain decided,"], [226.7, "\"You know what this situation needs? A WEBSITE.\""], [232.3, "I really went from having random memory with you to creating an entire website."], [241.2, "The developer in me, the artist in me was clearly having a moment."], [245.5, "But yeah, I had fun making it, and I'm glad I got to."], [252.43, "I will always remember the recommendations also, the gifts,"], [258.09, "and even yung mga away natin na parang ang bigat-bigat at the time, pero looking back,"], [263.6, "parang kailangan lang pala natin matulog."], [266.39, "Ang dami nating energy for things that probably didn't deserve that much energy."], [274.27, "And about what happened between us..."], [277.43, "I know we both said at some point na we regretted it."], [282.95, "But honestly, I think I take that back."], [286.05, "Maybe I regretted how complicated things became after, or how things eventually turned out,"], [292.13, "but I don't think I regret the experience itself."], [296.42, "I liked those moments."], [298.59, "The kisses, the closeness, all of it."], [302.06, "And I don't really see the point in pretending I didn't just because things didn't work out the way we expected."], [311.07, "I guess we eventually realized na going back to being friends wasn't as easy as we initially thought."], [316.41, "And that's okay."], [318.09, "We don't have to force it just because that's how we originally planned things."], [321.83, "At least we can say we tried."], [327.08, "I genuinely wish you well."], [330.06, "And I know this year hasn't exactly been the easiest for you."], [336.38, "I know there were times when you felt a little lost,"], [340.03, "unsure of what you were doing or where you were headed."], [342.64, "But I hope you don't mistake being lost for being behind."], [349.57, "And please, don't be too hard on yourself."], [354.75, "Though, you're allowed to have days when you don't know what you're doing."], [358.36, "You're allowed to take a break."], [360.42, "The world isn't going to end just because you haven't figured out your next move."], [365.24, "Although, knowing you, you'll probably still overthink it."], [371.97, "I really hope next year is kinder to you."], [379.95, "You, being kind to yourself."], [384.11, "I hope you find a little more direction, a little more peace,"], [389.53, "and lots of reasons to be happy."], [393.28, "And even if things don't go exactly as planned, I hope you learn to trust yourself,"], [402.23, "enough to keep going."], [402.63, "I think that's everything."], [404.89, "I just wanted to say these things while I still remember them."], [415.11, "Take care of yourself, okay?"], [417.1, "And for what it's worth, I really do hope life surprises you in the nicest ways."]];
   const vcard = document.querySelector('#vn .vcard'), vcapEl = document.getElementById('vcap'), cprev = document.getElementById('cprev'), ccur = document.getElementById('ccur'), cnext = document.getElementById('cnext'), vcc = document.getElementById('vcc');
   let capOn = true, capIdx = -2;
   const capAt = t => { let lo = 0, hi = CAPS.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (CAPS[m][0] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
@@ -1102,7 +1444,7 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
   });
   document.getElementById('wopen').addEventListener('click', wopen);
   document.getElementById('wclose').addEventListener('click', wclose);
-  voice.addEventListener('ended', () => { if (!autoWished) { autoWished = true; setTimeout(() => { vclose(); wopen(); }, 1200); } });
+  // (the wish screen no longer opens after the voice note)
 
   // ---- open when... cards
   const cp = document.getElementById('cp');
@@ -1216,6 +1558,840 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
   again.addEventListener('click', close);
   document.getElementById('again2').addEventListener('click', close);
 }
+</script>
+<script>
+/* =====================================================================
+   "OPEN WHEN YOU NEED A LAUGH" — ALL CONTENT LIVES HERE
+   Edit any text below and everything in the section updates.
+   - To hide an entry: set  enabled: false
+   - To reorder entries: move the { ... } blocks up or down
+   - To add an entry: copy one block of the same "type" and change it
+   ===================================================================== */
+window.LAUGH_CONTENT = {
+  title: "Open when you need a laugh",
+  subtitle: "A collection of highly questionable events involving two supposedly sensible adults.",
+  intro: [
+    "Welcome to this very important archive of incidents, observations, and questionable decisions. Some of these events were documented for scientific purposes. Others were documented because apparently, we have too much material to work with.",
+    "Anyway, if you're having a bad day, here's your reminder that at least our attempt at being just friends was entertaining."
+  ],
+
+  entries: [
+    {
+      enabled: true, type: "report", number: "01",
+      kicker: "Official friendship failure report",
+      caseNo: "Case No. JF-2026-001",
+      filed: "Filed by: Y  ·  Reviewed by: nobody qualified",
+      title: "The Attempt to Remain Just Friends",
+      fields: [
+        ["Status", "Unsuccessfully completed."],
+        ["People involved", "Two adults who apparently underestimated their ability to complicate a friendship."],
+        ["Original objective", "Establish a perfectly normal friendship.¹"],
+        ["Actual outcome", "A series of conversations, unexpected feelings, physical affection,² and several attempts to figure out what exactly happened."]
+      ],
+      findingsTitle: "Key findings",
+      findings: [
+        "One party initially considered the other a potential friend.",
+        "One party also happened to be attracted to the other.",
+        "The friendship agreement was not sufficiently prepared for unforeseen circumstances.",
+        "Both parties continued communicating despite repeatedly acknowledging that things had become complicated.",
+        "A supposedly simple friendship became an unexpectedly interesting project."
+      ],
+      assessment: "The original objective was not achieved. However, the experience generated substantial material for future documentation.",
+      stamp: "Friendship status: under investigation",
+      smallStamps: ["Received", "Approved (reluctantly)³"],
+      footnotes: [
+        "¹ “Just friends,” as defined by both parties at the time, with full confidence.",
+        "² Not covered anywhere in the original friendship agreement. Reviewers suspect the agreement was poorly drafted.",
+        "³ This report was approved by the only two people involved, both of whom are biased."
+      ]
+    },
+    {
+      enabled: true, type: "questions", number: "02",
+      kicker: "Unsolved mysteries",
+      title: "Things We Never Successfully Figured Out",
+      questions: [
+        "Were we actually supposed to be just friends?",
+        "Why did we think this would be straightforward?",
+        "How did we manage to make a simple friendship so complicated?",
+        "Why did our goodbye calls never seem to end?",
+        "Why did we keep finding reasons to continue conversations?",
+        "How did one meeting generate so many little things to remember?",
+        "Why does Timothy's voice apparently have sleep-inducing properties?",
+        "At what point did the original friendship plan become an entirely different project?"
+      ],
+      disclaimer: "Questions remain unanswered. Further investigation is strongly discouraged but highly anticipated."
+    },
+    {
+      enabled: true, type: "review", number: "03",
+      kicker: "Human resources",
+      title: "Timothy's Performance Review",
+      meta: [
+        ["Employee", "Timothy"],
+        ["Department", "Unexpectedly Memorable Interactions"],
+        ["Review period", "Our time together"]
+      ],
+      rows: [
+        ["Voice quality", "Exceeds expectations"],
+        ["Explaining complicated things", "Surprisingly effective"],
+        ["Making someone sleepy", "Outstanding"],
+        ["Conversation skills", "Highly satisfactory"],
+        ["Friendship plan compliance", "Under investigation"],
+        ["Ability to become memorable", "Unfortunately excellent"]
+      ],
+      remarksTitle: "Manager's remarks",
+      remarks: [
+        "Timothy consistently demonstrates an impressive ability to make conversations enjoyable. His voice remains one of his most notable professional assets, although its unauthorized sleep-inducing effects require further assessment.",
+        "Overall performance is satisfactory. However, management has concerns regarding his participation in the failed friendship initiative."
+      ],
+      rating: "10/10, with reservations.",
+      signature: "Y, management"
+    },
+    {
+      enabled: true, type: "story", number: "04",
+      kicker: "The call that refused to end",
+      title: "A Case Study in Ineffective Goodbyes",
+      paragraphs: [
+        "At one point, we actually called each other with the intention of ending things properly.",
+        "Very mature. Very responsible. Very adult.",
+        "Except neither of us seemed particularly interested in ending the call.",
+        "We kept talking. Then we tried again. And somehow, even when the call eventually ended without either of us properly ending it, we still found ourselves calling each other again.",
+        "Apparently, saying goodbye was not a skill either of us had mastered.",
+        "For two people supposedly trying to figure out how to stop being involved in each other's lives, we were doing a remarkably poor job of disconnecting."
+      ],
+      finding: "Both participants demonstrated significant difficulty executing a proper goodbye.",
+      recommendation: "Further research is unnecessary. The evidence is already embarrassing."
+    },
+    {
+      enabled: true, type: "paper", number: "05",
+      kicker: "Scientific findings about Timothy",
+      title: "An Observational Study on Timothy and His Unintended Effects on Conversation Partners",
+      journal: "Journal of Questionable Observations · Vol. 1, Issue 1",
+      abstract: "This study investigates several unusual behavioral observations recorded during interactions with Timothy. Findings are based on personal observations and are not recognized by any legitimate scientific institution.",
+      findings: [
+        ["The Voice Phenomenon", "Timothy's voice appears to have an unusually effective sleep-inducing effect on at least one individual. The mechanism remains unknown."],
+        ["The Explanation Effect", "Even when the listener barely understands the subject being discussed, listening remains enjoyable."],
+        ["The Friendship Complication", "The existence of mutual attraction appears to interfere with the original plan of maintaining a straightforward friendship."],
+        ["The Goodbye Paradox", "Attempts to end conversations have repeatedly resulted in additional conversations."]
+      ],
+      conclusion: "Further studies are recommended, although the research subject may already be tired of being studied."
+    },
+    {
+      enabled: true, type: "laughButton", number: "06",
+      kicker: "Emergency laugh button",
+      title: "In case of emergency, press here",
+      button: "I need a laugh",
+      again: "Another one",
+      messages: [
+        "Congratulations! You successfully entered a friendship that neither of you knew how to maintain.",
+        "Reminder: You were supposed to be just friends. Please refer to the original agreement, which has since been rendered useless.",
+        "Your voice has been reported for unauthorized sleep induction. Please cooperate with the investigation.",
+        "Imagine calling someone to say goodbye and accidentally treating the call like a subscription you forgot to cancel.",
+        "Breaking news: Two adults attempted to establish a friendship. Further investigation revealed complications.",
+        "Friendship application received. Unfortunately, the system encountered unexpected feelings.",
+        "This website has more documentation about our friendship than our actual friendship ever had.",
+        "If you're wondering how we got here, please know that we're wondering the same thing.",
+        "At least we can confidently say that our attempt at being normal friends was memorable.",
+        "Please remain calm. The friendship department has officially run out of explanations."
+      ]
+    }
+  ],
+
+  incidents: {
+    enabled: true,
+    kicker: "Random incident generator",
+    button: "Show me another incident",
+    label: "Incident",
+    items: [
+      "Two adults agreed to be just friends. The agreement did not survive contact with reality.",
+      "A goodbye call was attempted. The call had other plans.",
+      "Timothy's voice was used as a sleep aid. No prescription required.",
+      "Someone explained something very complicated. The listener understood half and enjoyed all of it.",
+      "A friendship agreement was signed. Nobody read the fine print.",
+      "One meeting. One short nap. An unreasonable number of little details remembered.",
+      "Someone was called “younger brother” over a one-month age gap. This aged badly.",
+      "An away that felt ang bigat-bigat at the time. Official solution: matulog.",
+      "Both parties acknowledged things were complicated. Both parties kept talking anyway.",
+      "A website was built for a situation that did not, strictly speaking, require a website.",
+      "The friendship department requested an explanation. None was available."
+    ]
+  },
+
+  stats: {
+    enabled: true,
+    kicker: "Fake friendship statistics",
+    note: "Purely fictional numbers. Nothing here was actually measured.",
+    items: [
+      ["Original friendship plan", "100%", 100],
+      ["Actual friendship plan compliance", "Questionable", 23],
+      ["Successful goodbye attempts", "Inconclusive", 8],
+      ["Unexpected developments", "Numerous", 96],
+      ["Ability to remain normal", "Still under investigation", 41]
+    ]
+  },
+
+  disclaimer: [
+    "All reports, findings, and conclusions contained herein are based on highly unofficial observations. No scientific institution, government agency, or friendship committee has reviewed this material.",
+    "Any resemblance to actual events is entirely intentional."
+  ]
+};
+</script>
+<script>
+/* "Open when you need a laugh": builds the section from window.LAUGH_CONTENT (edit the content block above, not this). */
+(() => {
+  const C = window.LAUGH_CONTENT, root = document.getElementById('lgbook');
+  if (!C || !root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const add = (p, ...kids) => { kids.forEach(k => k && p.appendChild(k)); return p; };
+  const pick = (arr, last) => { if (arr.length < 2) return 0; let i; do { i = Math.floor(Math.random() * arr.length); } while (i === last); return i; };
+  const DOODLES = [
+    '<svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3l3.6 8.6 9.4.8-7.2 6.1 2.2 9.1L17 22.8 9 27.6l2.2-9.1L4 12.4l9.4-.8z" fill="none" stroke="#e0b53c" stroke-width="2" stroke-linejoin="round"/></svg>',
+    '<svg width="54" height="22" viewBox="0 0 54 22"><path d="M2 12c6-10 10 10 16 0s10 10 16 0 10 10 18-2" fill="none" stroke="#f0a0c0" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    '<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#8fd6c2" stroke-width="2"/><circle cx="11" cy="12" r="1.6" fill="#8fd6c2"/><circle cx="19" cy="12" r="1.6" fill="#8fd6c2"/><path d="M10 18c3 3.5 7 3.5 10 0" fill="none" stroke="#8fd6c2" stroke-width="2" stroke-linecap="round"/></svg>',
+    '<svg width="40" height="30" viewBox="0 0 40 30"><path d="M3 25C10 8 24 6 34 10M28 4l7 6-8 4" fill="none" stroke="#b49bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  ];
+  const doodle = (i, pos) => { const d = el('span', 'lg-doodle'); d.innerHTML = DOODLES[i % DOODLES.length]; d.setAttribute('aria-hidden', 'true'); Object.assign(d.style, pos); return d; };
+  const sheet = (e, i) => {
+    const s = el('section', 'lg-sheet'); s.setAttribute('aria-labelledby', 'lg-h-' + i);
+    if (e.number) s.appendChild(el('span', 'lg-num', e.number));
+    if (e.kicker) s.appendChild(el('p', 'lg-kick', (e.number ? 'Entry ' + e.number + ' · ' : '') + e.kicker));
+    s.appendChild(doodle(i, i % 2 ? {left: '-8px', bottom: '-12px'} : {right: '-6px', bottom: '-14px'}));
+    return s;
+  };
+  const R = {
+    report(e, s) {
+      const r = el('div', 'lg-report');
+      const top = add(el('div', 'lg-rep-top'), el('span', '', e.caseNo || ''), el('span', '', e.filed || ''));
+      const h = el('h4', '', e.title); h.id = s.getAttribute('aria-labelledby');
+      add(r, top, h);
+      (e.fields || []).forEach(([k, v]) => add(r, add(el('div', 'lg-field'), el('b', '', k), el('span', '', v))));
+      if (e.findings) { r.appendChild(el('p', 'lg-h5', e.findingsTitle || 'Key findings')); const ul = el('ul'); e.findings.forEach(f => ul.appendChild(el('li', '', f))); r.appendChild(ul); }
+      if (e.assessment) { r.appendChild(el('p', 'lg-h5', 'Final assessment')); r.appendChild(el('p', 'lg-quote', '“' + e.assessment + '”')); }
+      if (e.stamp) r.appendChild(el('div', 'lg-stamp', e.stamp));
+      if (e.smallStamps) { const st = el('div', 'lg-stamps'); e.smallStamps.forEach(x => st.appendChild(el('span', '', x))); r.appendChild(st); }
+      if (e.footnotes) { const f = el('div', 'lg-foot'); e.footnotes.forEach(x => f.appendChild(el('p', '', x))); r.appendChild(f); }
+      s.appendChild(r);
+    },
+    questions(e, s) {
+      const h = el('h3', '', e.title); h.id = s.getAttribute('aria-labelledby'); s.appendChild(h);
+      const ul = el('ul', 'lg-qs'); (e.questions || []).forEach(q => ul.appendChild(el('li', '', q))); s.appendChild(ul);
+      if (e.disclaimer) s.appendChild(el('p', 'lg-note', e.disclaimer));
+    },
+    review(e, s) {
+      const h = el('h3', '', e.title); h.id = s.getAttribute('aria-labelledby'); s.appendChild(h);
+      const m = el('div', 'lg-meta'); (e.meta || []).forEach(([k, v]) => m.appendChild(add(el('div'), el('b', '', k), el('span', '', v)))); s.appendChild(m);
+      const t = el('table', 'lg-table'); const th = el('thead'); th.appendChild(add(el('tr'), el('th', '', 'Category'), el('th', '', 'Evaluation'))); t.appendChild(th);
+      const tb = el('tbody'); (e.rows || []).forEach(([k, v]) => tb.appendChild(add(el('tr'), el('td', '', k), add(el('td'), el('span', 'lg-pill', v))))); t.appendChild(tb); s.appendChild(t);
+      if (e.remarks) { s.appendChild(el('p', 'lg-h5', e.remarksTitle || 'Remarks')); e.remarks.forEach(p => s.appendChild(el('p', 'lg-quote', p))); }
+      if (e.rating) s.appendChild(add(el('div', 'lg-rating'), el('span', '', 'Final rating'), el('b', '', e.rating)));
+      if (e.signature) s.appendChild(el('p', 'lg-sign', '— ' + e.signature));
+    },
+    story(e, s) {
+      const h = el('h3', '', e.title); h.id = s.getAttribute('aria-labelledby'); s.appendChild(h);
+      const w = el('div', 'lg-story'); (e.paragraphs || []).forEach(p => w.appendChild(el('p', '', p))); s.appendChild(w);
+      const b = el('div', 'lg-box');
+      if (e.finding) b.appendChild(add(el('p'), el('b', '', 'Finding: '), document.createTextNode(e.finding)));
+      if (e.recommendation) b.appendChild(add(el('p'), el('b', '', 'Recommendation: '), document.createTextNode(e.recommendation)));
+      s.appendChild(b);
+    },
+    paper(e, s) {
+      const p = el('div', 'lg-paper');
+      if (e.journal) p.appendChild(el('p', 'lg-journal', e.journal));
+      const h = el('h4', '', e.title); h.id = s.getAttribute('aria-labelledby'); p.appendChild(h);
+      if (e.abstract) p.appendChild(add(el('div', 'lg-abs'), el('b', '', 'Abstract'), el('span', '', '“' + e.abstract + '”')));
+      p.appendChild(el('p', 'lg-h5', 'Research findings'));
+      (e.findings || []).forEach(([t, d], k) => p.appendChild(add(el('div', 'lg-find'), add(el('b'), el('i', '', (k + 1) + '.'), document.createTextNode(t)), el('span', '', d))));
+      if (e.conclusion) { p.appendChild(el('p', 'lg-h5', 'Conclusion')); p.appendChild(el('p', 'lg-quote', '“' + e.conclusion + '”')); }
+      s.appendChild(p);
+    },
+    laughButton(e, s) {
+      s.classList.add('lg-laugh');
+      const h = el('h3', '', e.title); h.id = s.getAttribute('aria-labelledby'); s.appendChild(h);
+      const btn = el('button', 'lg-btn', e.button); btn.type = 'button';
+      const bub = el('p', 'lg-bubble'); bub.setAttribute('aria-live', 'polite');
+      const cnt = el('p', 'lg-count', '');
+      let last = -1, n = 0;
+      btn.addEventListener('click', () => {
+        const msgs = e.messages || []; if (!msgs.length) return;
+        last = pick(msgs, last); n++;
+        bub.textContent = msgs[last]; bub.classList.remove('on'); void bub.offsetWidth; bub.classList.add('on');
+        btn.classList.remove('wob'); void btn.offsetWidth; if (!reduce) btn.classList.add('wob');
+        btn.textContent = e.again || e.button;
+        cnt.textContent = 'Emergency laughs dispensed: ' + n;
+      });
+      add(s, btn, bub, cnt);
+    }
+  };
+  // header
+  const head = el('header', 'lg-head');
+  const h2 = el('h2'); h2.id = 'lgtitle'; h2.appendChild(el('span', '', C.title)); head.appendChild(h2);
+  if (C.subtitle) head.appendChild(el('p', 'lg-sub', '“' + C.subtitle + '”'));
+  (C.intro || []).forEach(p => head.appendChild(el('p', 'lg-p', p)));
+  head.appendChild(doodle(0, {right: '10px', top: '8px'}));
+  root.appendChild(head);
+  // entries (in order, skipping hidden ones)
+  (C.entries || []).filter(e => e.enabled !== false && R[e.type]).forEach((e, i) => { const s = sheet(e, i); R[e.type](e, s); root.appendChild(s); });
+  // random incident generator
+  const I = C.incidents;
+  if (I && I.enabled !== false && I.items && I.items.length) {
+    const s = sheet({kicker: I.kicker}, 7); s.classList.add('lg-laugh');
+    const card = el('div', 'lg-inc'); card.setAttribute('aria-live', 'polite');
+    const lab = el('b', '', ''), txt = el('span', '', ''); add(card, lab, txt);
+    const btn = el('button', 'lg-btn alt', I.button); btn.type = 'button';
+    let last = -1, seen = 0;
+    const show = () => { last = pick(I.items, last); seen++; lab.textContent = (I.label || 'Incident') + ' #' + String(100 + last + 1).slice(1).padStart(3, '0'); txt.textContent = I.items[last]; card.classList.remove('flip'); void card.offsetWidth; if (!reduce) card.classList.add('flip'); };
+    btn.addEventListener('click', show); show();
+    add(s, card, btn); root.appendChild(s);
+  }
+  // fake statistics
+  const S = C.stats;
+  if (S && S.enabled !== false && S.items) {
+    const s = sheet({kicker: S.kicker}, 9);
+    const bars = [];
+    S.items.forEach(([k, v, pct]) => { const row = el('div', 'lg-stat'); const top = add(el('div'), el('span', '', k), el('b', '', v)); const bar = el('div', 'lg-bar'); const fill = el('i'); bar.appendChild(fill); bars.push([fill, pct]); add(row, top, bar); s.appendChild(row); });
+    if (S.note) s.appendChild(el('p', 'lg-note', S.note));
+    root.appendChild(s);
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { bars.forEach(([f, p]) => f.style.width = Math.max(0, Math.min(100, +p || 0)) + '%'); io.disconnect(); } }), {root: document.getElementById('lg'), threshold: .3}) : null;
+    if (io) io.observe(s); else bars.forEach(([f, p]) => f.style.width = p + '%');
+  }
+  // disclaimer
+  if (C.disclaimer) { const d = el('footer', 'lg-disc'); C.disclaimer.forEach(p => d.appendChild(el('p', '', p))); root.appendChild(d); }
+  // open / close
+  const lg = document.getElementById('lg'), opener = document.getElementById('lgopen'), closeBtn = document.getElementById('lgclose');
+  const open = ev => { if (ev) ev.preventDefault(); lg.classList.add('on'); lg.scrollTop = 0; closeBtn.focus({preventScroll: true}); };
+  const close = () => { lg.classList.remove('on'); if (opener) opener.focus({preventScroll: true}); };
+  if (opener) opener.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && lg.classList.contains('on')) { ev.stopImmediatePropagation(); close(); } }, true);
+})();
+</script>
+<script>
+/* =====================================================================
+   "YOU'RE HAVING A BAD DAY" — ALL CONTENT LIVES HERE
+   Edit, add or remove any message below; the layout updates by itself.
+   - Hide a whole part: set  enabled: false
+   - Reorder parts: move the blocks inside "parts" up or down
+   ===================================================================== */
+window.BADDAY_CONTENT = {
+  title: "You're having a bad day.",
+  subtitle: "An emergency supply of reminders, distractions, and unsolicited affection. Use as needed.",
+
+  parts: [
+    {
+      enabled: true, type: "cards", key: "cards",
+      kicker: "Open when everything sucks",
+      title: "Pick the one that fits",
+      cards: [
+        { label: "work is being unnecessarily difficult", text: [
+          "Okay, first of all: whoever made today's work this complicated owes you an apology and possibly a snack.",
+          "You're not slow and you're not bad at this. Some days the task is just being dramatic.",
+          "Do the next small thing, then the next one. The rest can wait its turn. And if it still refuses to work, close the laptop for ten minutes. It'll still be broken when you come back, but you'll be less tired."
+        ]},
+        { label: "you're mentally exhausted", text: [
+          "Your brain has been running way too many tabs today. No wonder it's slow.",
+          "This isn't the moment to be productive. It's the moment to be a person: eat something, drink water, lie down, stare at the ceiling for a bit. That counts as rest.",
+          "Overthinking can take the night off. You're allowed to, too."
+        ]},
+        { label: "nothing seems to be going right", text: [
+          "Some days are just a string of small disasters, one after another, like the universe is testing a new feature on you.",
+          "It's not a sign. It's not a pattern. It's just a bad day doing what bad days do.",
+          "Let this one end. Tomorrow gets a fresh start, and so do you."
+        ]},
+        { label: "you're frustrated with yourself", text: [
+          "Hey. Go easy on the guy. He's trying.",
+          "You'd never talk to a friend the way you talk to yourself on days like this, so maybe don't use that voice on you either.",
+          "Messing up doesn't cancel out everything you've done right. You're allowed to be a work in progress. Most people are, and the rest are lying."
+        ]},
+        { label: "you feel like you're falling behind", text: [
+          "Behind who, exactly? Everyone's running a different race on a different map, and half of them are lost too. They just post better.",
+          "You're not late. You're on your own timeline, and it's allowed to look different from everyone else's.",
+          "And remember: being lost doesn't mean being behind."
+        ]},
+        { label: "you don't feel like talking to anyone", text: [
+          "That's okay. You don't have to.",
+          "No need to reply to anything, explain anything, or be good company right now. This card won't ask you a single question.",
+          "Get comfortable and just be quiet for a while. People will still be there when you're ready. So will this website."
+        ]},
+        { label: "you just need a reminder that you're doing okay", text: [
+          "You're doing okay, Tim.",
+          "Not perfectly, not effortlessly, but okay. And okay is honestly a really good place to be.",
+          "You're still showing up, still trying, still you. That's more than enough for today."
+        ]}
+      ]
+    },
+    {
+      enabled: true, type: "rotator", key: "hear",
+      kicker: "Things you need to hear",
+      title: "Mandatory reading",
+      button: "I need another reminder",
+      messages: [
+        "You don't have to figure everything out today.",
+        "You're allowed to rest without earning it first.",
+        "One bad day doesn't make you a failure.",
+        "You're doing better than you think.",
+        "Please stop being your own worst employee. You're already working overtime.",
+        "You are, unfortunately, still a person deserving of kindness. Even on days when you're being difficult."
+      ]
+    },
+    {
+      enabled: true, type: "nonsense", key: "nonsense",
+      kicker: "Your daily dose of nonsense",
+      title: "Zero educational value, guaranteed",
+      button: "Distract me immediately",
+      groups: [
+        { label: "Fun fact", items: [
+          "Octopuses have three hearts, and one of them stops beating when they swim. Relatable.",
+          "Wombat poop is cube-shaped. Nobody asked, but now you know.",
+          "A group of flamingos is called a flamboyance.",
+          "Sea otters hold hands while they sleep so they don't drift apart.",
+          "Bananas are technically berries. Strawberries are not. Botany has been lying to us.",
+          "Scotland's national animal is the unicorn.",
+          "A day on Venus is longer than a year on Venus. Imagine a Monday that long.",
+          "The shortest war in recorded history lasted about 38 minutes."
+        ]},
+        { label: "Would you rather", items: [
+          "Would you rather fight one horse-sized duck or a hundred duck-sized horses?",
+          "Would you rather always sing instead of talk, or dance every time you walk?",
+          "Would you rather have a pause button or a rewind button for your life?",
+          "Would you rather only be able to whisper or only be able to shout?",
+          "Would you rather have a theme song that plays whenever you walk into a room, or a laugh track for everything you say?",
+          "Would you rather have your phone autocorrect every word to \"banana\" or read all your texts out loud in public?"
+        ]},
+        { label: "Terrible joke", items: [
+          "I'm reading a book about anti-gravity. It's impossible to put down.",
+          "Why did the scarecrow win an award? He was outstanding in his field.",
+          "What do you call a fake noodle? An impasta.",
+          "Why can't you trust atoms? They make up everything.",
+          "What do you call a dinosaur wearing glasses? A do-you-think-he-saurus.",
+          "Why did the coffee file a report? It got mugged."
+        ]},
+        { label: "Unnecessary philosophical question", items: [
+          "If you clean a vacuum cleaner, are you now the vacuum cleaner?",
+          "Is a hot dog a sandwich? Think carefully. Your answer says a lot about you.",
+          "If you're waiting for the waiter, doesn't that make you the waiter?",
+          "Do fish ever get thirsty?",
+          "If nothing sticks to Teflon, how does the Teflon stick to the pan?",
+          "Why do we press harder on the remote when we know the batteries are dying?"
+        ]},
+        { label: "Compliment disguised as an insult", items: [
+          "You're so annoying. Annoyingly easy to talk to, specifically.",
+          "Honestly, your voice is a problem. It keeps putting people to sleep, in the best way.",
+          "You overthink everything, which is unfortunately proof that you care a lot.",
+          "You're terrible at being forgettable.",
+          "Your taste is a little suspicious. In music, in jokes, and in people who build you websites.",
+          "You're so stubborn. You never really give up on things, which is extremely inconvenient and kind of admirable."
+        ]}
+      ]
+    },
+    {
+      enabled: true, type: "checklist", key: "checklist",
+      kicker: "The tiny achievements department",
+      title: "Today's accomplishments",
+      items: [
+        "Got out of bed.",
+        "Ate something.",
+        "Drank water.",
+        "Survived the whole night working without feeling sleepy.",
+        "Didn't throw my laptop.",
+        "Took a break.",
+        "Made it through the day."
+      ],
+      done: "CONGRATULATIONS. You have successfully completed the highly prestigious task of being alive today. The standards are questionable, but the achievement is valid.",
+      reset: "Reset checklist"
+    },
+    {
+      enabled: true, type: "notes", key: "notes",
+      kicker: "A little reminder from me",
+      title: "Notes, handwritten-ish",
+      notes: [
+        "I hope you know you're appreciated, even when you're not particularly entertaining.",
+        "You don't always have to be the person who has everything figured out.",
+        "I hope life is a little kinder to you tomorrow.",
+        "And if today was particularly awful, well, at least you have excellent taste in websites."
+      ],
+      sign: "Y"
+    },
+    {
+      enabled: true, type: "emergency", key: "emergency",
+      kicker: "Emergency button",
+      title: "Break glass in case of terrible day",
+      button: "EMERGENCY: I'm having a terrible day.",
+      again: "Another one, please",
+      messages: [
+        "Whatever happened today, I hope you know it doesn't define you. Now drink some water, please.",
+        "BREAKING NEWS: You are legally required to take a break. This website has jurisdiction.",
+        "I would offer you a hug, but unfortunately this website has limited physical capabilities.",
+        "Plot twist: Tomorrow might actually be better. Annoying, I know.",
+        "You survived 100% of your worst days so far. Quite the track record, Timothy."
+      ]
+    }
+  ],
+
+  secret: {
+    enabled: true,
+    unlockAfter: 4,   // how many different parts above he has to play with before it unlocks
+    lockedTitle: "There's a secret message here.",
+    lockedHint: "It unlocks after you've explored a bit more. Parts explored so far:",
+    kicker: "Secret message",
+    message: [
+      "I know I can't fix every bad day you have, and I'm not particularly qualified to do so. But I hope this little corner makes at least one of them a little less terrible.",
+      "That's all. Now go eat something."
+    ],
+    sign: "Y"
+  }
+};
+</script>
+<script>
+/* "You're having a bad day": builds the section from window.BADDAY_CONTENT (edit the content block above, not this). */
+(() => {
+  const C = window.BADDAY_CONTENT, root = document.getElementById('bdbook');
+  if (!C || !root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('timbd.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('timbd.' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const add = (p, ...kids) => { kids.forEach(k => k && p.appendChild(k)); return p; };
+  const pick = (n, last) => { if (n < 2) return 0; let i; do { i = Math.floor(Math.random() * n); } while (i === last); return i; };
+  const replay = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; if (!reduce) node.classList.add(cls); };
+  const parts = (C.parts || []).filter(p => p.enabled !== false);
+  // ---- secret-message progress: remembers which parts he has played with
+  let explored = new Set(store.get('explored', []));
+  let secretApi = null;
+  const touch = key => { if (!key || explored.has(key)) return; explored.add(key); store.set('explored', [...explored]); if (secretApi) secretApi.update(true); };
+  const sheet = (p, i) => {
+    const s = el('section', 'lg-sheet'); s.setAttribute('aria-label', p.kicker || p.title || '');
+    s.appendChild(el('span', 'lg-num', String(i + 1).padStart(2, '0')));
+    if (p.kicker) s.appendChild(el('p', 'lg-kick', p.kicker));
+    if (p.title) s.appendChild(el('h3', '', p.title));
+    return s;
+  };
+  const R = {
+    cards(p, s) {
+      const wrap = el('div', 'bd-cards');
+      (p.cards || []).forEach(c => {
+        const d = el('details', 'bd-card'); const sum = el('summary'); add(sum, el('small', '', 'Open when'), el('span', '', c.label)); d.appendChild(sum);
+        const body = el('div', 'bd-body'); (c.text || []).forEach(t => body.appendChild(el('p', '', t))); d.appendChild(body);
+        d.addEventListener('toggle', () => { if (d.open) { touch(p.key); wrap.querySelectorAll('details[open]').forEach(o => { if (o !== d) o.open = false; }); } });
+        wrap.appendChild(d);
+      });
+      s.appendChild(wrap);
+    },
+    rotator(p, s) {
+      s.classList.add('bd-center');
+      const msgs = p.messages || []; let i = Math.floor(Math.random() * msgs.length);
+      const q = el('p', 'bd-quote'); q.setAttribute('aria-live', 'polite');
+      const dots = el('div', 'bd-dots'); msgs.forEach(() => dots.appendChild(el('i')));
+      const show = () => { q.textContent = msgs[i] || ''; dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i)); };
+      const btn = el('button', 'lg-btn alt', p.button); btn.type = 'button';
+      btn.addEventListener('click', () => { i = pick(msgs.length, i); show(); replay(q, 'flip'); touch(p.key); });
+      show(); add(s, q, dots, btn);
+    },
+    nonsense(p, s) {
+      s.classList.add('bd-center');
+      const pool = []; (p.groups || []).forEach(g => (g.items || []).forEach(t => pool.push([g.label, t])));
+      const card = el('div', 'lg-inc'); card.setAttribute('aria-live', 'polite'); card.style.textAlign = 'center';
+      const tag = el('span', 'bd-tag', ''), txt = el('span', '', 'Press the button. You know you want to.'); txt.style.display = 'block';
+      add(card, tag, txt);
+      let last = -1, lastCat = '';
+      const btn = el('button', 'lg-btn', p.button); btn.type = 'button';
+      btn.addEventListener('click', () => {
+        if (!pool.length) return;
+        let i, tries = 0; do { i = pick(pool.length, last); tries++; } while (pool[i][0] === lastCat && tries < 8);
+        last = i; lastCat = pool[i][0]; tag.textContent = pool[i][0]; txt.textContent = pool[i][1];
+        replay(card, 'flip'); replay(btn, 'wob'); touch(p.key);
+      });
+      tag.style.display = 'none'; btn.addEventListener('click', () => { tag.style.display = ''; }, {once: true});
+      add(s, card, el('div', '', null), btn); card.style.marginBottom = '16px';
+    },
+    checklist(p, s) {
+      const items = p.items || []; let state = store.get('checks', []);
+      if (!Array.isArray(state) || state.length !== items.length) state = items.map(() => false);
+      const prog = el('div', 'bd-prog'); const count = el('span'); prog.appendChild(count);
+      const ul = el('ul', 'bd-checks'); const boxes = [];
+      items.forEach((t, k) => {
+        const li = el('li'); const lab = el('label'); const inp = el('input'); inp.type = 'checkbox'; inp.checked = !!state[k];
+        const box = el('span', 'bd-box'); box.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#0b1b24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        add(lab, inp, box, el('span', '', t)); li.appendChild(lab); ul.appendChild(li); boxes.push(inp);
+        inp.addEventListener('change', () => { state[k] = inp.checked; store.set('checks', state); update(true); touch(p.key); });
+      });
+      const done = el('p', 'bd-done', p.done); done.setAttribute('aria-live', 'polite');
+      const reset = el('button', 'bd-reset', p.reset || 'Reset'); reset.type = 'button';
+      reset.addEventListener('click', () => { state = items.map(() => false); boxes.forEach(b => b.checked = false); store.set('checks', state); update(false); });
+      const update = anim => {
+        const n = state.filter(Boolean).length; count.textContent = n + ' of ' + items.length + ' achieved';
+        const all = n === items.length && n > 0;
+        if (all && !done.classList.contains('on')) { done.classList.add('on'); if (!anim || reduce) done.style.animation = 'none'; else done.style.animation = ''; }
+        if (!all) done.classList.remove('on');
+      };
+      update(false);
+      add(s, prog, ul, done, reset);
+    },
+    notes(p, s) {
+      const notes = p.notes || []; let i = 0;
+      const note = el('div', 'bd-note'); const txt = el('p'); add(note, txt); if (p.sign) note.appendChild(el('b', '', '— ' + p.sign));
+      note.setAttribute('aria-live', 'polite');
+      const prev = el('button', 'bd-arrow', '‹'), next = el('button', 'bd-arrow', '›'), pos = el('span');
+      prev.type = next.type = 'button'; prev.setAttribute('aria-label', 'Previous note'); next.setAttribute('aria-label', 'Next note');
+      const seen = new Set([0]);
+      const show = anim => { txt.textContent = notes[i] || ''; pos.textContent = 'note ' + (i + 1) + ' of ' + notes.length; prev.disabled = i === 0; next.disabled = i === notes.length - 1; if (anim) replay(note, 'flip'); };
+      prev.addEventListener('click', () => { if (i > 0) { i--; show(true); } });
+      next.addEventListener('click', () => { if (i < notes.length - 1) { i++; seen.add(i); show(true); touch(p.key); } });
+      note.addEventListener('click', () => { if (i < notes.length - 1) next.click(); });
+      show(false);
+      add(s, note, add(el('div', 'bd-nav'), prev, pos, next));
+    },
+    emergency(p, s) {
+      s.classList.add('lg-laugh');
+      const btn = el('button', 'lg-btn bd-emerg', p.button); btn.type = 'button';
+      const bub = el('p', 'lg-bubble'); bub.setAttribute('aria-live', 'polite');
+      let last = -1, first = true;
+      btn.addEventListener('click', () => {
+        const m = p.messages || []; if (!m.length) return;
+        last = pick(m.length, last); bub.textContent = m[last]; replay(bub, 'on'); bub.classList.add('on'); replay(btn, 'wob');
+        if (first && p.again) { btn.textContent = p.again; first = false; }
+        touch(p.key);
+      });
+      add(s, btn, bub);
+    }
+  };
+  // header
+  const head = el('header', 'lg-head');
+  const h2 = el('h2'); h2.id = 'bdtitle'; h2.appendChild(el('span', '', C.title)); head.appendChild(h2);
+  if (C.subtitle) head.appendChild(el('p', 'lg-sub', C.subtitle));
+  root.appendChild(head);
+  parts.forEach((p, i) => { if (!R[p.type]) return; const s = sheet(p, i); R[p.type](p, s); root.appendChild(s); });
+  // secret message
+  const S = C.secret;
+  if (S && S.enabled !== false) {
+    const keys = parts.map(p => p.key).filter(Boolean);
+    const need = Math.min(S.unlockAfter || keys.length, keys.length);
+    const s = el('section', 'lg-sheet bd-secret'); s.setAttribute('aria-label', S.kicker || 'Secret message');
+    s.appendChild(el('p', 'lg-kick', S.kicker || 'Secret message'));
+    const lock = el('div', 'bd-lock'); lock.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2" fill="#ffd36b"/></svg>';
+    const lt = el('p', '', S.lockedTitle || ''); lt.style.fontWeight = '600'; lt.style.color = '#fff';
+    const pips = el('div', 'bd-pips'); for (let k = 0; k < need; k++) pips.appendChild(el('i'));
+    add(lock, lt, el('p', '', S.lockedHint || ''), pips);
+    const rev = el('div', 'bd-reveal'); (S.message || []).forEach(t => rev.appendChild(el('p', '', t))); if (S.sign) rev.appendChild(el('b', '', S.sign));
+    rev.setAttribute('aria-live', 'polite');
+    add(s, lock, rev); root.appendChild(s);
+    secretApi = {
+      update(anim) {
+        const n = keys.filter(k => explored.has(k)).length;
+        pips.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k < n));
+        if (n >= need && !s.classList.contains('open')) {
+          s.classList.add('open'); store.set('unlocked', true);
+          if (anim) { replay(s, 'glow'); const t = document.getElementById('bdtoast'); t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000); }
+          else s.querySelectorAll('.bd-reveal p,.bd-reveal b').forEach(x => x.style.animation = 'none');
+        }
+      }
+    };
+    secretApi.update(false);
+  }
+  // toast: tapping it jumps to the secret
+  const toast = document.getElementById('bdtoast');
+  if (toast) toast.addEventListener('click', () => { toast.classList.remove('on'); const sec = root.querySelector('.bd-secret'); if (sec) sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); });
+  // open / close
+  const bd = document.getElementById('bd'), opener = document.getElementById('bdopen'), closeBtn = document.getElementById('bdclose');
+  const open = ev => { if (ev) ev.preventDefault(); bd.classList.add('on'); bd.scrollTop = 0; closeBtn.focus({preventScroll: true}); };
+  const close = () => { bd.classList.remove('on'); if (opener) opener.focus({preventScroll: true}); };
+  if (opener) opener.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && bd.classList.contains('on')) { ev.stopImmediatePropagation(); close(); } }, true);
+})();
+</script>
+<script>
+/* =====================================================================
+   "IF YOU FEEL LOST" — EDIT THE LETTER HERE
+   ===================================================================== */
+window.LOST_CONTENT = {
+  title: "If you feel lost",
+  subtitle: "For the days when you don't quite know where you're going.",
+  letter: [
+    "Hey.",
+    "I don't know what's been going on in your head lately, but I hope you're giving yourself a little room to breathe. You deserve that, too.",
+    "You're allowed to take your time. You're allowed to change your mind, take a step back, or start over. Not everything has to make sense immediately, and not every part of your life needs to fall into place at once.",
+    "Please don't be too hard on yourself for not being where you thought you'd be by now. You're still growing, learning, and figuring things out. That counts for something, too.",
+    "Take things one at a time. Give yourself the same patience you'd probably give someone else.",
+    "And whatever happens, I hope you don't lose sight of yourself along the way."
+  ],
+  closing: "I'm rooting for you. Always. ♡"
+};
+
+/* =====================================================================
+   "YOU CAN'T SLEEP?" — ALL CONTENT LIVES HERE
+   Edit, add or remove messages; the layout updates by itself.
+   ===================================================================== */
+window.SLEEP_CONTENT = {
+  title: "You can't sleep?",
+  subtitle: "It's late. You're still awake. Again. Interesting.",
+
+  why: {
+    kicker: "Why are you still awake?",
+    title: "Pick your excuse",
+    options: [
+      { label: "My brain won't shut up.", reply: "Ah, the 2 AM podcast nobody subscribed to. Your brain thinks now is the perfect time to replay every conversation you've ever had. It isn't. Tell it the episode's over and the rest can stream tomorrow. If it keeps going, give it something boring to do, like naming one fruit for every letter of the alphabet. It'll quit out of sheer boredom." },
+      { label: "I'm tired but can't sleep.", reply: "The classic: body exhausted, brain still clocked in. Stop trying so hard. Sleep is like a cat, it only comes when you pretend you don't care. Phone down (after this, obviously), lights off, and just rest your eyes. Resting still counts, even if sleep is running late." },
+      { label: "I'm overthinking again.", reply: "Of course you are. You've never met a thought you didn't want to analyze for three hours. But nothing gets solved at this hour, it just gets louder. If you have to, write it down, then leave it for daylight Tim. He's better rested, and honestly, smarter." },
+      { label: "I just don't feel sleepy.", reply: "Fair. But your body runs on a schedule even when you don't. Dim the lights, step away from screens for a bit, and do something deeply, aggressively boring. Sleepiness usually sneaks in the moment you stop waiting for it." }
+    ]
+  },
+
+  distract: {
+    kicker: "Distract yourself",
+    title: "Something to think about that isn't your life",
+    button: "Distract me",
+    groups: [
+      { label: "Would you rather", items: [
+        "Would you rather fall asleep instantly every night, or never need sleep at all?",
+        "Would you rather control your dreams every night, or never remember a single one?",
+        "Would you rather sleep in a treehouse or in a hammock under the stars?",
+        "Would you rather have a roommate who's a snoring cat or a sleep-talking dog?"
+      ]},
+      { label: "Fun fact", items: [
+        "Dolphins sleep with only half of their brain at a time. The other half stays on lookout.",
+        "Sea otters often keep a favorite rock tucked in a little pouch of skin under their arm.",
+        "Koalas can sleep up to around 20 hours a day. Goals.",
+        "The Moon is slowly drifting away from Earth, about 3.8 centimeters every year.",
+        "Giraffes only need a couple of hours of sleep a day. Please do not take sleep advice from giraffes."
+      ]},
+      { label: "Silly question", items: [
+        "If you dream that you're sleeping, is that double rest?",
+        "Do sheep count humans when they can't sleep?",
+        "Who decided pillows should be rectangles?",
+        "When you lie awake thinking, is your brain working overtime or just procrastinating?"
+      ]},
+      { label: "Bedtime thought", items: [
+        "Somewhere right now, two sea otters are asleep holding hands. Be like the otters.",
+        "The stars you can see tonight have been shining for a very long time. They're not in a rush, and neither are you.",
+        "Tomorrow doesn't need you yet. It'll call when it's ready.",
+        "Your bed has been waiting all day for this moment. Don't keep it hanging."
+      ]}
+    ]
+  },
+
+  advice: {
+    kicker: "Unauthorized sleep advice",
+    title: "Not medically approved",
+    seconds: 6,   // how often it changes by itself
+    messages: [
+      "Your problems will still be there tomorrow. At least tackle them with a functioning brain.",
+      "Your pillow misses you.",
+      "It's not a personality trait to be awake at 3 AM.",
+      "Have you considered closing your eyes? Revolutionary, I know.",
+      "Whatever you're thinking about, it can wait until daylight."
+    ]
+  },
+
+  last: {
+    kicker: "One last message",
+    title: "Okay, last one. For real.",
+    button: "Tell me goodnight",
+    again: "One more goodnight",
+    messages: [
+      "Good night, Timothy. Please stop negotiating with your sleep schedule.",
+      "I hope tomorrow is kinder to you. Now go rest.",
+      "No more scrolling. This website is officially dismissing you.",
+      "Sleep well, you ridiculous human being."
+    ]
+  }
+};
+</script>
+<script>
+/* Builds "If you feel lost" and "You can't sleep?" from LOST_CONTENT / SLEEP_CONTENT (edit those blocks, not this). */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const add = (p, ...kids) => { kids.forEach(k => k && p.appendChild(k)); return p; };
+  const pick = (n, last) => { if (n < 2) return 0; let i; do { i = Math.floor(Math.random() * n); } while (i === last); return i; };
+  const replay = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; if (!reduce) node.classList.add(cls); };
+  const wire = (id, openerId) => {
+    const ov = document.getElementById(id), opener = document.getElementById(openerId), closeBtn = ov.querySelector('.lg-top .vclose');
+    const open = ev => { if (ev) ev.preventDefault(); ov.classList.add('on'); ov.scrollTop = 0; closeBtn.focus({preventScroll: true}); ov.dispatchEvent(new Event('opened')); };
+    const close = () => { ov.classList.remove('on'); ov.dispatchEvent(new Event('closed')); if (opener) opener.focus({preventScroll: true}); };
+    if (opener) opener.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && ov.classList.contains('on')) { ev.stopImmediatePropagation(); close(); } }, true);
+    return ov;
+  };
+  const header = (C, id, extra) => { const head = el('header', 'lg-head'); if (extra) head.appendChild(extra); const h = el('h2'); h.id = id; h.appendChild(el('span', '', C.title)); head.appendChild(h); if (C.subtitle) head.appendChild(el('p', 'lg-sub', C.subtitle)); return head; };
+  const sheet = (kicker, title) => { const s = el('section', 'lg-sheet'); s.setAttribute('aria-label', kicker || title || ''); if (kicker) s.appendChild(el('p', 'lg-kick', kicker)); if (title) s.appendChild(el('h3', '', title)); return s; };
+
+  // ---------- If you feel lost ----------
+  const L = window.LOST_CONTENT, lroot = document.getElementById('flbook');
+  if (L && lroot) {
+    const comp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    comp.setAttribute('viewBox', '0 0 48 48'); comp.setAttribute('class', 'fl-compass'); comp.setAttribute('aria-hidden', 'true');
+    comp.innerHTML = '<circle cx="24" cy="24" r="21" fill="none" stroke="#7dffe0" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#7dffe0"/><path d="M24 7l4 15-4 2-4-2z" fill="#ff9ae6"/><path d="M24 41l-4-15 4-2 4 2z" fill="#b9a3ff"/>';
+    lroot.appendChild(header(L, 'fltitle', comp));
+    const s = el('section', 'lg-sheet fl-letter');
+    (L.letter || []).forEach((t, k) => { const p = el('p', '', t); p.style.animationDelay = (0.25 + k * 0.35) + 's'; s.appendChild(p); });
+    if (L.closing) { const c = el('p', 'fl-close', L.closing); c.style.animationDelay = (0.25 + (L.letter || []).length * 0.35) + 's'; s.appendChild(c); }
+    lroot.appendChild(s);
+    const fl = wire('fl', 'flopen');
+    fl.addEventListener('opened', () => s.querySelectorAll('p').forEach(p => replay(p, 'x')));
+  }
+
+  // ---------- You can't sleep? ----------
+  const N = window.SLEEP_CONTENT, nroot = document.getElementById('nsbook');
+  if (N && nroot) {
+    const moon = el('div', 'ns-moon'); moon.insertAdjacentHTML('beforeend', '<svg class="ns-cres" viewBox="0 0 74 74" aria-hidden="true"><defs><radialGradient id="nsmg" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".55" stop-color="#ffe196"/><stop offset="1" stop-color="#e8c26a"/></radialGradient><mask id="nscm"><rect width="74" height="74" fill="#fff"/><circle cx="52" cy="27" r="26" fill="#000"/></mask></defs><circle cx="37" cy="37" r="30" fill="url(#nsmg)" mask="url(#nscm)"/></svg>');
+    [[-14, 8], [86, 2], [96, 60], [-8, 66]].forEach(([x, y], k) => { const b = el('b'); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.animationDelay = (k * .6) + 's'; moon.appendChild(b); });
+    const head = header(N, 'nstitle', moon);
+    const sky = el('div', 'ns-sky'); for (let k = 0; k < 14; k++) { const b = el('b'); b.style.left = (Math.random() * 100) + '%'; b.style.top = (Math.random() * 100) + '%'; b.style.animationDelay = (Math.random() * 3) + 's'; sky.appendChild(b); }
+    head.prepend(sky); nroot.appendChild(head);
+    // 1. why are you still awake
+    if (N.why && N.why.enabled !== false) {
+      const s = sheet(N.why.kicker, N.why.title); const wrap = el('div', 'ns-opts');
+      const btns = [];
+      (N.why.options || []).forEach((o, k) => {
+        const b = el('button', 'ns-opt', o.label); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+        const r = el('p', 'ns-reply', o.reply); r.id = 'nsr' + k; b.setAttribute('aria-controls', r.id);
+        b.addEventListener('click', () => { const on = b.getAttribute('aria-expanded') !== 'true'; btns.forEach(([bb, rr]) => { bb.setAttribute('aria-expanded', 'false'); rr.classList.remove('on'); }); if (on) { b.setAttribute('aria-expanded', 'true'); r.classList.add('on'); } });
+        btns.push([b, r]); add(wrap, b, r);
+      });
+      s.appendChild(wrap); nroot.appendChild(s);
+    }
+    // 2. distract yourself
+    if (N.distract && N.distract.enabled !== false) {
+      const D = N.distract, s = sheet(D.kicker, D.title); s.classList.add('bd-center');
+      const pool = []; (D.groups || []).forEach(g => (g.items || []).forEach(t => pool.push([g.label, t])));
+      const card = el('div', 'lg-inc'); card.style.cssText = 'text-align:center;margin-bottom:16px'; card.setAttribute('aria-live', 'polite');
+      const tag = el('span', 'bd-tag', ''); tag.style.display = 'none'; const txt = el('span', '', 'Tap the button. Your brain will thank you. Probably.'); txt.style.display = 'block';
+      add(card, tag, txt);
+      const btn = el('button', 'lg-btn', D.button); btn.type = 'button';
+      let last = -1, lastCat = '';
+      btn.addEventListener('click', () => { if (!pool.length) return; let i, t = 0; do { i = pick(pool.length, last); t++; } while (pool[i][0] === lastCat && t < 8); last = i; lastCat = pool[i][0]; tag.style.display = ''; tag.textContent = pool[i][0]; txt.textContent = pool[i][1]; replay(card, 'flip'); replay(btn, 'wob'); });
+      add(s, card, btn); nroot.appendChild(s);
+    }
+    // 3. unauthorized sleep advice (rotates by itself; tap to skip)
+    let advTimer = 0, advNext = null;
+    if (N.advice && N.advice.enabled !== false) {
+      const A = N.advice, s = sheet(A.kicker, A.title), msgs = A.messages || [];
+      const box = el('div', 'ns-adv'); const span = el('span'); box.appendChild(span); box.setAttribute('aria-live', 'polite'); box.style.cursor = 'pointer';
+      const dots = el('div', 'bd-dots'); msgs.forEach(() => dots.appendChild(el('i')));
+      let i = 0;
+      const show = () => { span.textContent = msgs[i] || ''; dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === i)); };
+      advNext = () => { if (msgs.length < 2) return; box.classList.add('fade'); setTimeout(() => { i = (i + 1) % msgs.length; show(); box.classList.remove('fade'); }, reduce ? 0 : 450); };
+      box.addEventListener('click', () => { advNext(); restart(); });
+      const restart = () => { clearInterval(advTimer); if (document.getElementById('ns').classList.contains('on')) advTimer = setInterval(advNext, Math.max(3, A.seconds || 6) * 1000); };
+      show(); add(s, box, add(el('div', 'ns-row'), dots)); nroot.appendChild(s);
+      const ns = document.getElementById('ns');
+      ns.addEventListener('opened', restart); ns.addEventListener('closed', () => clearInterval(advTimer));
+    }
+    // 4. one last message
+    if (N.last && N.last.enabled !== false) {
+      const T = N.last, s = sheet(T.kicker, T.title); s.classList.add('lg-laugh');
+      const btn = el('button', 'lg-btn gold', T.button); btn.type = 'button';
+      const bub = el('p', 'lg-bubble'); bub.setAttribute('aria-live', 'polite');
+      let last = -1;
+      btn.addEventListener('click', () => { const m = T.messages || []; if (!m.length) return; last = pick(m.length, last); bub.textContent = m[last]; const z = el('span', 'ns-zzz', 'z z z'); z.setAttribute('aria-hidden', 'true'); bub.appendChild(z); bub.classList.add('on'); replay(bub, 'on'); bub.classList.add('on'); replay(btn, 'wob'); if (T.again) btn.textContent = T.again; });
+      add(s, btn, bub); nroot.appendChild(s);
+    }
+    wire('ns', 'nsopen');
+  }
+})();
 </script>
 </body>
 </html>
