@@ -704,7 +704,7 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
     </div>
   </div>
 </div>
-<audio id="voice" src="voice.mp3" preload="none" playsinline></audio>
+<audio id="voice" src="for%20tim..mp3" preload="none" playsinline></audio>
 <div class="bar" id="bar">
   <div class="spw" aria-label="Now playing on Spotify"><div id="spembed"></div></div>
   <button class="play" id="go" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg></span><span id="golabel">Open your letter</span></button>
@@ -1012,7 +1012,9 @@ body.reading .stage *,body.reading .stage{animation-play-state:paused!important}
   const vwave = document.getElementById('vwave'), bars = [...vwave.children], vtime = document.getElementById('vtime'), vprog = document.getElementById('vprog');
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   let vctx = null, an = null, buf = null, raf = 0, ducked = false, vready = true;
-  voice.addEventListener('error', () => { vready = false; vplay.disabled = true; document.getElementById('vsub').innerHTML = 'The recording is on its way. Check back soon.'; });
+  voice.addEventListener('error', () => {
+    if (!voice.dataset.alt) { voice.dataset.alt = '1'; voice.src = 'voice.mp3'; voice.load(); return; }
+    vready = false; vplay.disabled = true; document.getElementById('vsub').innerHTML = 'The recording is on its way. Check back soon.'; });
   voice.addEventListener('loadedmetadata', () => { vtime.textContent = fmt(voice.duration || 0); });
   const duck = on => {
     if (on && !ducked) { ducked = true; if (sp && spPlaying) { try { sp.pause(); } catch (e) {} ducked = 'sp'; } else if (typeof ctx !== 'undefined' && ctx && ctx.state === 'running') { ctx.suspend(); ducked = 'jazz'; } }
